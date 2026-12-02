@@ -21,6 +21,15 @@ export const documents: SiteDocument[] = [
     file: '/bewijs/beslisoverzicht-claude-inzetten-of-niet.pdf',
     downloadName: 'Beslisoverzicht Claude inzetten of niet.pdf',
   },
+  {
+    slug: 'stage-blue-current-tussentijds',
+    projectSlug: 'stage-blue-current',
+    title: 'Mijn stage bij Blue Current: tussentijds verhaal',
+    subtitle:
+      'Wat ik in de eerste drie weken van de AI-pilot heb gedaan, hoe ik AI daarbij inzet en wat ik heb geleerd. Namen van collega\'s, klanten en externe partijen en interne cijfers zijn bewust weggelaten.',
+    file: '/bewijs/blue-current/stage-blue-current-tussentijds-verhaal.pdf',
+    downloadName: 'Stage Blue Current - tussentijds verhaal.pdf',
+  },
 ]
 
 export function findDocument(slug: string | undefined): SiteDocument | undefined {
