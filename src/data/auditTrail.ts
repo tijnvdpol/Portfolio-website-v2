@@ -103,6 +103,13 @@ export const auditTrail: AuditEntry[] = [
     change: 'Onderzoek AI-factuurinjectie afgerond: 0 van 27 keer misleid, 12 van 27 keer opgemerkt',
     evidence: { label: 'D-15', href: '/projecten/onderzoek-ai-factuurinjectie' },
   },
+  {
+    number: '0014',
+    date: '30-11-2026',
+    sprint: 'G&S 6',
+    change: 'Eigen ML-model getraind en vergeleken met Claude: 76,2% tegen 95,0%',
+    evidence: { label: 'D-18', href: '/projecten/ml-rekening-koppelen' },
+  },
 ]
 
 export const nextEntryNote =

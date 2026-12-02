@@ -55,6 +55,10 @@ Na `004_dossier.sql`: `supabase/dossiers-2026-09.sql` vult stempel en onderbouwi
 uitgelichte projecten (D-01 t/m D-03). Zonder deze migratie werkt de homepage nog steeds, maar
 zonder stempels en onderbouwing bij de dossiers.
 
+`supabase/dossier-ml-rekening-koppelen-2026-12.sql` voegt het dossier toe over het eigen
+ML-model dat banktransacties aan grootboekrekeningen koppelt (met de presentatie in
+`public/presentaties/ml-rekening-koppelen.html`). Pas uitvoeren nadat de site is gedeployd.
+
 Daarnaast eenmalig in het dashboard:
 
 - **Authentication → Sign In / Providers → Email**: zet "Allow new users to sign up" uit

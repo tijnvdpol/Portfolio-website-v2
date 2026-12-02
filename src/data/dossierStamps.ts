@@ -28,5 +28,11 @@ export const stampOverrides: Record<string, DossierStamp> = {
     detail: '12 VAN 27 OPGEMERKT',
     tilt: 3,
   },
+  'ml-rekening-koppelen': {
+    label: 'UITKOMST',
+    value: 'MODEL 76% · CLAUDE 95%',
+    detail: 'NIEUWE LEVERANCIERS 1 VAN 16',
+    tilt: -3,
+  },
   'digitaal-dagboek': { label: 'MIJLPAAL', value: 'EERSTE WEBAPP', detail: 'LIVE', tilt: 3 },
 }
