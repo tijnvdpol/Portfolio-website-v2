@@ -1,7 +1,7 @@
 -- Voegt dossier toe op /projecten: de AI-pilot bij Blue Current (stage, november 2026 – januari 2027),
 -- met het tussentijdse verhaal als pdf in de ingebouwde reader (/documenten/…). Eenmalig uitvoeren in
 -- de Supabase SQL Editor, NA projecten-2026-09.sql. Veilig om twee keer te draaien. Niet uitgelicht.
--- De bestanden staan in public/ (bewijs/blue-current/, covers/): deploy de site eerst, anders
+-- De bestanden staan in public/ (bewijs/blue-current/, presentaties/, covers/): deploy de site eerst, anders
 -- verwijzen de links nergens naartoe.
 --
 -- Bewust niet op de site: het live KPI-dashboard, het rapport "Always-on-pilot", interne cijfers en
@@ -56,7 +56,7 @@ De pilot loopt van november 2026 tot en met januari 2027, in zes sprints van twe
 | Vastgelopen aanvragen gesplitst in recent en oude achterstand | Recent vraagt om actie, oud om opruimen |
 | Huisstijl met een kleur per doelgroep, alleen een signaalkleur voor aandacht | Het oog gaat naar wat aandacht nodig heeft |
 
-Het dashboard en het rapport "Always-on-pilot" v1 (opgeleverd op 2 december) zijn intern en staan daarom niet op deze site.
+Het dashboard en het rapport "Always-on-pilot" v1 (opgeleverd op 2 december) zijn intern en staan daarom niet op deze site. Het totaalbeeld van de pilot staat in de [interactieve tijdlijn](/presentaties/stage-blue-current-pilot.html).
 
 ## Werkregels voor AI
 
@@ -88,6 +88,7 @@ insert into public.project_attachments (project_id, file_name, file_url, file_ty
 select p.id, v.file_name, v.file_url, v.file_type
 from (
   values
+    ('stage-blue-current', 'Interactief: de pilot in één beeld', '/presentaties/stage-blue-current-pilot.html', 'document'),
     ('stage-blue-current', 'Tussentijds verhaal lezen (pdf, 4 pagina''s)', '/documenten/stage-blue-current-tussentijds', 'document')
 ) as v (slug, file_name, file_url, file_type)
 join public.projects p on p.slug = v.slug

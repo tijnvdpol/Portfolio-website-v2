@@ -1,0 +1,350 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AI-pilot Blue Current in één beeld</title>
+<meta name="description" content="De AI-pilot bij Blue Current als laadbalk: wat ik in de eerste drie weken deed, wat er ligt, wat ik leerde en wat nog komt. Zonder interne cijfers of namen.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,100..900&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
+<style>
+/* De pilot als laadsessie: twaalf weken = twaalf cellen in een accu, verdeeld over zes sprints.
+   Bovenaan het laadscherm, daaronder links de route (klikbaar, ook met pijltjestoetsen), rechts het detail.
+   Gemaakt om tijdens de grow & show in één scherm (1280×800) te passen. Geen interne cijfers of namen. */
+:root{
+  --inkt:#16181b;
+  --papier:#eef0ec;
+  --kaart:#fbfbf9;
+  --lijn:#cfd3cb;
+  --grijs:#585d63;
+  --stroom:#18a865;       /* geladen */
+  --stroom-licht:#5ff0a4; /* gloed op het scherm */
+  --stroom-tekst:#0d6b3f;
+  --samen:#6b5bd6;        /* samen met medestudent */
+  --blauw:#1d4ed8;        /* links, zelfde inkt als de portfolio */
+  --scherm:#111316;
+  --display:"Archivo","Arial Narrow",system-ui,sans-serif;
+  --mono:"JetBrains Mono",ui-monospace,Menlo,monospace;
+  color-scheme:light;
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--papier);color:var(--inkt);font-family:var(--display);font-size:16px;line-height:1.5;font-variation-settings:"wdth" 100}
+a{color:var(--blauw);text-underline-offset:3px}
+button{font:inherit;color:inherit}
+:focus-visible{outline:3px solid var(--blauw);outline-offset:3px;border-radius:6px}
+.wrap{max-width:1240px;margin:0 auto;padding:20px 28px 36px}
+h1,h2,h3{margin:0;line-height:1.02;text-wrap:balance}
+p{margin:0}
+.mono{font-family:var(--mono);font-size:12px;letter-spacing:.04em;text-transform:uppercase}
+
+/* ---------- kop ---------- */
+.meta{display:flex;flex-wrap:wrap;gap:4px 20px;font-size:13.5px;color:var(--grijs);font-variation-settings:"wdth" 86}
+.meta strong{color:var(--inkt);font-weight:650}
+.kop{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:10px 40px;align-items:end;margin-top:10px}
+h1{font-size:clamp(36px,4.8vw,62px);font-weight:860;font-variation-settings:"wdth" 70;letter-spacing:-.02em}
+.lead{font-size:17px;line-height:1.45;max-width:640px;margin-top:8px}
+.legenda{display:grid;gap:6px;font-size:14px;font-weight:600;font-variation-settings:"wdth" 90}
+.legenda span{display:inline-flex;align-items:center;gap:8px}
+.dot{width:12px;height:12px;border-radius:3px;display:inline-block;flex:none}
+.dot.eigen{background:var(--stroom)}
+.dot.samen{background:var(--samen)}
+.dot.gepland{background:transparent;border:2px dashed #9aa09a}
+
+/* ---------- laadscherm ---------- */
+.scherm{margin-top:16px;background:var(--scherm);color:#e9ece8;border-radius:20px;padding:14px 20px 12px;display:grid;grid-template-columns:auto minmax(0,1fr);gap:18px 28px;align-items:center;box-shadow:0 18px 36px -22px rgba(17,19,22,.7)}
+.stand{display:grid;gap:2px;min-width:170px}
+.stand .mono{color:#9aa39d}
+.pct{font-family:var(--mono);font-weight:700;font-size:46px;line-height:1;color:var(--stroom-licht);text-shadow:0 0 18px rgba(95,240,164,.35)}
+.stand small{font-size:14px;color:#c6cbc6}
+.accu-rij{display:grid;gap:8px}
+.accu{display:flex;align-items:stretch;gap:0}
+.cellen{flex:1;display:grid;grid-template-columns:repeat(6,1fr);gap:8px;padding:6px;border:2px solid #3a3f44;border-radius:12px}
+.sprint{display:grid;grid-template-columns:1fr 1fr;gap:4px}
+.cel{height:32px;border-radius:5px;background:#24282c;position:relative}
+.cel.vol{background:linear-gradient(180deg,#2ee08a,#14915a);box-shadow:0 0 12px rgba(46,224,138,.35)}
+.cel.laadt{background:#24282c;overflow:hidden}
+.cel.laadt::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,#2ee08a,#14915a);transform-origin:left;animation:laad 2.4s ease-in-out infinite}
+@keyframes laad{0%{transform:scaleX(0);opacity:.9}70%{transform:scaleX(1);opacity:.9}100%{transform:scaleX(1);opacity:0}}
+@media (prefers-reduced-motion:reduce){.cel.laadt::after{animation:none;transform:scaleX(.5)}}
+.pool{width:10px;margin:12px 0 12px 4px;border-radius:0 4px 4px 0;background:#3a3f44}
+.sprintlabels{display:grid;grid-template-columns:repeat(6,1fr);gap:8px;padding:0 20px 0 8px;color:#9aa39d}
+.sprintlabels span{font-family:var(--mono);font-size:11px;letter-spacing:.04em}
+.mijlpalen{grid-column:1/-1;display:flex;flex-wrap:wrap;gap:6px 22px;border-top:1px solid #2b3034;padding-top:10px;font-size:13.5px;color:#c6cbc6;font-variation-settings:"wdth" 90}
+.mijlpalen b{color:#fff;font-weight:650}
+.mijlpalen .nu{color:var(--stroom-licht)}
+.principe{margin-left:auto;color:#9aa39d}
+
+/* ---------- route + detail ---------- */
+.werk{display:grid;grid-template-columns:330px minmax(0,1fr);gap:24px;margin-top:16px;align-items:start}
+.route{list-style:none;margin:0;padding:0;position:relative}
+.route::before{content:"";position:absolute;left:15px;top:18px;bottom:18px;width:3px;background:linear-gradient(var(--stroom) 0 62%,#b9beb7 62% 100%);border-radius:3px}
+.route li{position:relative}
+.stap{width:100%;display:grid;grid-template-columns:34px minmax(0,1fr);gap:10px;align-items:center;text-align:left;background:transparent;border:0;padding:2px 8px 2px 0;border-radius:10px;cursor:pointer}
+.stap:hover .titel{text-decoration:underline;text-underline-offset:3px}
+.knoop{width:33px;height:33px;border-radius:50%;display:grid;place-items:center;background:var(--kaart);border:3px solid var(--c);color:var(--c);font-family:var(--mono);font-size:12px;font-weight:700;position:relative;z-index:1}
+.stap[data-rol="eigen"]{--c:var(--stroom)}
+.stap[data-rol="samen"]{--c:var(--samen)}
+.stap[data-rol="gepland"]{--c:#8f958f}
+.stap[data-rol="gepland"] .knoop{border-style:dashed}
+.stap .tekst{display:grid;gap:0;padding:5px 12px;border-radius:10px;border:1.5px solid transparent}
+.stap .wanneer{font-family:var(--mono);font-size:11px;letter-spacing:.04em;text-transform:uppercase;color:var(--grijs)}
+.stap .titel{font-size:16px;font-weight:700;font-variation-settings:"wdth" 88;line-height:1.2}
+.stap[data-rol="gepland"] .titel{color:var(--grijs);font-weight:600}
+.stap[aria-selected="true"] .tekst{background:var(--kaart);border-color:var(--c);box-shadow:0 6px 16px -12px rgba(0,0,0,.4)}
+.stap[aria-selected="true"] .knoop{background:var(--c);color:#fff}
+.hint{margin:10px 0 0 44px;font-size:13px;color:var(--grijs)}
+kbd{font-family:var(--mono);font-size:11px;border:1px solid var(--lijn);border-bottom-width:2px;border-radius:4px;padding:0 5px;background:#fff}
+
+.detail{background:var(--kaart);border:1px solid var(--lijn);border-top:6px solid var(--c);border-radius:16px;padding:18px 24px 20px;min-height:100%}
+.detail[data-rol="eigen"]{--c:var(--stroom)}
+.detail[data-rol="samen"]{--c:var(--samen)}
+.detail[data-rol="gepland"]{--c:#8f958f}
+.d-kop{display:flex;flex-wrap:wrap;align-items:center;gap:8px 12px}
+.badge{display:inline-flex;align-items:center;gap:7px;font-size:13px;font-weight:650;font-variation-settings:"wdth" 90;padding:3px 10px;border-radius:999px;background:color-mix(in srgb,var(--c) 14%,#fff);color:color-mix(in srgb,var(--c) 75%,#000)}
+.d-kop .mono{color:var(--grijs)}
+.detail h2{font-size:clamp(26px,2.6vw,34px);font-weight:840;font-variation-settings:"wdth" 74;letter-spacing:-.01em;margin-top:10px}
+.deed{font-size:16px;line-height:1.5;margin-top:8px;max-width:68ch}
+.kolommen{display:grid;grid-template-columns:1fr 1fr;gap:22px;margin-top:14px}
+.kolommen h3,.keuzes h3{font-size:12px;font-family:var(--mono);font-weight:700;letter-spacing:.05em;text-transform:uppercase;color:var(--grijs);margin-bottom:8px}
+.ligt{list-style:none;margin:0;padding:0;display:grid;gap:7px}
+.ligt li{display:grid;grid-template-columns:18px 1fr;gap:6px;font-size:15px;line-height:1.4}
+.ligt li::before{content:"";width:9px;height:9px;margin-top:6px;border-radius:2px;background:var(--c)}
+.les{border-left:4px solid var(--c);padding:2px 0 2px 14px;display:grid;gap:10px}
+.les p{font-size:16px;line-height:1.35;font-weight:700;font-variation-settings:"wdth" 86}
+.keuzes{margin-top:14px;border-top:1px solid var(--lijn);padding-top:12px}
+.keuzes dl{margin:0;display:grid;grid-template-columns:1fr 1fr;gap:10px 22px}
+.keuzes dt{font-weight:700;font-size:15px;font-variation-settings:"wdth" 90}
+.keuzes dd{margin:2px 0 0;font-size:14.5px;color:var(--grijs);line-height:1.4}
+.intern{margin-top:14px;display:flex;gap:10px;align-items:flex-start;font-size:14px;line-height:1.45;background:#f1f3ef;border:1px dashed #a9afa8;border-radius:10px;padding:10px 12px}
+.intern svg{flex:none;margin-top:2px}
+
+/* ---------- voet ---------- */
+.voet{display:grid;grid-template-columns:repeat(3,minmax(0,1fr)) 1.3fr;gap:14px;margin-top:20px;border-top:1.5px solid var(--inkt);padding-top:16px}
+.regel{font-size:14.5px;line-height:1.4}
+.regel b{display:block;font-family:var(--mono);font-size:11px;letter-spacing:.05em;text-transform:uppercase;color:var(--grijs);margin-bottom:3px;font-weight:700}
+.regel.weg{color:var(--grijs)}
+.bron{margin-top:18px;font-size:13px;color:var(--grijs)}
+
+@media (max-width:900px){
+  .kop{grid-template-columns:1fr}
+  .scherm{grid-template-columns:1fr}
+  .werk{grid-template-columns:1fr}
+  .kolommen,.keuzes dl{grid-template-columns:1fr}
+  .voet{grid-template-columns:1fr 1fr}
+  .principe{margin-left:0}
+}
+@media (max-width:520px){
+  .wrap{padding:20px 16px 32px}
+  .cel{height:30px}
+  .sprintlabels{display:none}
+  .voet{grid-template-columns:1fr}
+}
+@media print{
+  body{background:#fff}
+  .hint{display:none}
+}
+</style>
+</head>
+<body>
+<main class="wrap">
+
+  <div class="meta">
+    <span><strong>Stage</strong> voor de minor Futureproof met AI</span>
+    <span>Tijn van der Pol, Finance &amp; Control</span>
+    <span>Stand 2 december 2026</span>
+  </div>
+
+  <div class="kop">
+    <div>
+      <h1>AI-pilot Blue Current in één beeld</h1>
+      <p class="lead">Aanvragen uit de Always-on-campagnes: hoe komen ze binnen in HubSpot en hoe worden ze opgevolgd? In drie weken ging ik van inlezen naar een getoetst proces en een live KPI-dashboard.</p>
+    </div>
+    <div class="legenda" aria-label="Legenda">
+      <span><i class="dot eigen"></i>Mijn eigen werk</span>
+      <span><i class="dot samen"></i>Samen met mijn medestudent</span>
+      <span><i class="dot gepland"></i>Nog gepland</span>
+    </div>
+  </div>
+
+  <section class="scherm" aria-label="Laadstand van de pilot">
+    <div class="stand">
+      <span class="mono">Laadstand pilot</span>
+      <span class="pct">25%</span>
+      <small>3 van de 12 weken</small>
+    </div>
+    <div class="accu-rij">
+      <div class="accu" role="img" aria-label="Twaalf weken in zes sprints van twee weken. Week 1 tot en met 3 zijn klaar, week 4 loopt.">
+        <div class="cellen" id="cellen"></div>
+        <div class="pool"></div>
+      </div>
+      <div class="sprintlabels" aria-hidden="true">
+        <span>Sprint 1</span><span>Sprint 2</span><span>Sprint 3</span><span>Sprint 4</span><span>Sprint 5</span><span>Sprint 6</span>
+      </div>
+    </div>
+    <div class="mijlpalen">
+      <span><b>11 nov</b> start</span>
+      <span class="nu"><b class="nu">2 dec</b> rapport v1 opgeleverd</span>
+      <span><b>8 dec</b> evaluatie met begeleiders</span>
+      <span><b>Januari</b> praktijktest en overdracht</span>
+      <span class="principe">Eerst begrijpen, dan verbeteren, dan automatiseren</span>
+    </div>
+  </section>
+
+  <div class="werk">
+    <div>
+      <ul class="route" id="route" role="tablist" aria-label="Stappen van de pilot" aria-orientation="vertical"></ul>
+      <p class="hint">Klik een stap, of gebruik <kbd>↑</kbd> <kbd>↓</kbd></p>
+    </div>
+    <article class="detail" id="detail" role="tabpanel" aria-live="polite"></article>
+  </div>
+
+  <footer class="voet" aria-label="Werkregels">
+    <p class="regel"><b>Werkregel 1</b>Geen persoonsgegevens van klanten in de AI.</p>
+    <p class="regel"><b>Werkregel 2</b>De AI wijzigt niets in HubSpot: Claude heeft alleen leesrechten.</p>
+    <p class="regel"><b>Werkregel 3</b>Elke bevinding krijgt een label: feit, hypothese, open vraag of besluit.</p>
+    <p class="regel weg"><b>Bewust niet op deze pagina</b>Het live dashboard, het rapport, interne cijfers en namen van collega's, klanten en externe partijen.</p>
+  </footer>
+  <p class="bron">Bron: mijn tussentijdse verhaal van 2 december 2026. <a href="/documenten/stage-blue-current-tussentijds">Lees het hele verhaal</a> · <a href="/projecten/stage-blue-current">Naar het dossier</a></p>
+</main>
+
+<script>
+// Weken: 1–3 klaar, week 4 loopt (2 t/m 8 december).
+const KLAAR = 3, BEZIG = 4;
+const cellen = document.getElementById('cellen');
+for (let s = 0; s < 6; s++) {
+  const sprint = document.createElement('div');
+  sprint.className = 'sprint';
+  for (let w = 1; w <= 2; w++) {
+    const week = s * 2 + w;
+    const cel = document.createElement('div');
+    cel.className = 'cel' + (week <= KLAAR ? ' vol' : week === BEZIG ? ' laadt' : '');
+    sprint.appendChild(cel);
+  }
+  cellen.appendChild(sprint);
+}
+
+const ROL = { eigen: 'Mijn eigen werk', samen: 'Samen met mijn medestudent', gepland: 'Nog gepland' };
+
+const stappen = [
+  {
+    wanneer: 'Week 1', titel: 'De vraag leren kennen', rol: 'samen',
+    deed: 'Ingelezen in het bedrijf, de campagnes en de route van aanvraag naar verkoop. De lopende campagnes in kaart gebracht en met de begeleiders de scope afgebakend: welke campagnes en aanvragen horen bij de pilot en welke niet.',
+    ligt: ['Onderzoeksplan voor zes sprints, met een hoofdvraag en vijf deelvragen', 'Begrippenlijst, zodat iedereen hetzelfde bedoelt met lead, deal en conversie'],
+    les: ['Een cijfer zegt pas iets als de definitie vaststaat. Een contact is iets anders dan een aanvraag.'],
+  },
+  {
+    wanneer: 'Week 1', titel: 'Een werkomgeving met AI', rol: 'eigen',
+    deed: 'De begeleiders vroegen om een gezamenlijk AI-project in Claude. Ik heb de mappenstructuur uitgewerkt en ingericht, zodat wij, de begeleiders en later een nieuwe collega het werk kunnen volgen.',
+    ligt: ['Mappen van context en afspraken tot data, werkproces, dashboard en logboek', 'Eén bronmap als bron van waarheid; Claude leest en schrijft daarin', 'Besluitenlog: per besluit de datum, wie het besloot en de bron'],
+    les: ['Veel informatie in korte tijd? Werk in kleine stappen en leg alles vast.'],
+  },
+  {
+    wanneer: 'Week 2', titel: 'Het proces getoetst', rol: 'samen',
+    deed: 'Een eerdere AI-analyse van de HubSpot-data hebben we niet zomaar overgenomen. Twee accountmanagers corrigeerden ons beeld aan de hand van twee echte aanvragen: één die verloopt zoals bedoeld en één die er volledig van afwijkt.',
+    ligt: ['Processchema (Mermaid) van aanvraag tot opvolging, straks inwerkmateriaal', 'Knelpunt: niet betrouwbaar te zien uit welke campagne een aanvraag komt', 'Knelpunt: offertes uitwerken kost veel handwerk'],
+    les: ['Een AI-uitkomst is een begin, geen conclusie. Toets hem bij de mensen die het werk doen.'],
+  },
+  {
+    wanneer: 'Week 2 en 3', titel: 'Data, kosten en koppelingen', rol: 'samen',
+    deed: 'Meegewerkt aan een lijst met datagaten en aan de analyse van de kosten per aanvraag per advertentiekanaal. Met een collega die advertentieplatforms al aan Claude had gekoppeld, maakten we een stappenplan om dat zelf te doen.',
+    ligt: ['Lijst met datagaten: wat ontbreekt, wat het raakt en wie het kan oplossen', 'Kostenanalyse per advertentiekanaal', 'Stappenplan voor de koppeling, met alleen leesrechten'],
+    les: ['Goedkoop is niet altijd beter. Kijk naar wat een kanaal oplevert aan serieuze verkoopkansen, niet alleen naar de kosten per aanvraag.', 'Toegang en data zijn vaak de bottleneck, niet de AI.'],
+  },
+  {
+    wanneer: 'Week 3', titel: 'Live KPI-dashboard', rol: 'eigen',
+    deed: 'Mijn grootste eigen bijdrage. Ik maakte het ontwerp en bouwde het in Claude, zonder klassiek te programmeren: ik beschrijf wat het moet doen en controleer of de uitkomst klopt.',
+    ligt: ['Leest live uit HubSpot, alleen lezend', 'Vier KPI’s voor marketing en accountmanagement', 'De bekende datagaten staan eronder'],
+    les: ['Een cijfer kan mooier lijken dan het is. Laat zien wat erachter zit.'],
+    keuzes: [
+      ['Alleen aantallen', 'Nooit losse aanvragen, dus geen klantnamen in beeld.'],
+      ['Automatische mails apart', 'Anders lijkt het eerste contact sneller dan het is.'],
+      ['Vastgelopen aanvragen gesplitst', 'Recent vastgelopen vraagt om actie, oude achterstand om opruimen.'],
+      ['Huisstijl met één signaalkleur', 'Een kleur per doelgroep; alleen wat aandacht nodig heeft, valt op.'],
+    ],
+    intern: 'Het dashboard zelf blijft intern. Live te zien tijdens de grow & show.',
+  },
+  {
+    wanneer: '2 december', titel: 'Rapport “Always-on-pilot” v1', rol: 'samen',
+    deed: 'Opgeleverd als basis voor de evaluatie met de begeleiders.',
+    ligt: ['Rapport versie 1, intern'],
+    les: ['Professioneel samenwerken is een vak: een agenda maken, een overleg binnen het uur houden en besluiten vastleggen.'],
+    intern: 'Het rapport is intern en staat niet op deze site.',
+  },
+  {
+    wanneer: '8 december', titel: 'Evaluatie', rol: 'gepland',
+    deed: 'Met de begeleiders het rapport en het dashboard evalueren en de vervolgrichting kiezen.',
+  },
+  {
+    wanneer: 'Daarna', titel: 'Automatiseringsvoorstellen', rol: 'gepland',
+    deed: 'Per voorstel laten zien wat het een collega oplevert en wat er aan datakwaliteit nodig is. De kostenanalyse en het koppelen van de advertentieplatforms aan Claude lopen door.',
+  },
+  {
+    wanneer: 'Januari', titel: 'Praktijktest en overdracht', rol: 'gepland',
+    deed: 'Een kleine praktijktest met meting, daarna een eindadvies, een presentatie en een overdracht, zodat de organisatie zelf verder kan.',
+  },
+];
+
+const route = document.getElementById('route');
+const detail = document.getElementById('detail');
+const knoppen = [];
+
+const esc = (s) => s.replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+const slot = '<svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><rect x="3" y="7" width="10" height="7" rx="1.5" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M5.5 7V5a2.5 2.5 0 0 1 5 0v2" fill="none" stroke="currentColor" stroke-width="1.6"/></svg>';
+
+stappen.forEach((s, i) => {
+  const li = document.createElement('li');
+  const b = document.createElement('button');
+  b.className = 'stap';
+  b.type = 'button';
+  b.dataset.rol = s.rol;
+  b.setAttribute('role', 'tab');
+  b.id = 'stap-' + i;
+  b.setAttribute('aria-controls', 'detail');
+  b.innerHTML = `<span class="knoop">${i + 1}</span><span class="tekst"><span class="wanneer">${esc(s.wanneer)}</span><span class="titel">${esc(s.titel)}</span></span>`;
+  b.addEventListener('click', () => kies(i));
+  li.appendChild(b);
+  route.appendChild(li);
+  knoppen.push(b);
+});
+
+function kies(i, focus) {
+  const s = stappen[i];
+  knoppen.forEach((b, j) => {
+    b.setAttribute('aria-selected', j === i ? 'true' : 'false');
+    b.tabIndex = j === i ? 0 : -1;
+  });
+  if (focus) knoppen[i].focus();
+  detail.dataset.rol = s.rol;
+  detail.setAttribute('aria-labelledby', 'stap-' + i);
+  let html = `<div class="d-kop"><span class="badge"><i class="dot ${s.rol}"></i>${ROL[s.rol]}</span><span class="mono">${esc(s.wanneer)}</span></div>
+    <h2>${esc(s.titel)}</h2><p class="deed">${esc(s.deed)}</p>`;
+  if (s.ligt) {
+    html += `<div class="kolommen"><div><h3>Wat er ligt</h3><ul class="ligt">${s.ligt.map((x) => `<li>${esc(x)}</li>`).join('')}</ul></div>
+      <div><h3>Wat ik leerde</h3><div class="les">${s.les.map((x) => `<p>${esc(x)}</p>`).join('')}</div></div></div>`;
+  }
+  if (s.keuzes) {
+    html += `<div class="keuzes"><h3>Ontwerpkeuzes uit het besluitenlog</h3><dl>${s.keuzes.map(([k, v]) => `<div><dt>${esc(k)}</dt><dd>${esc(v)}</dd></div>`).join('')}</dl></div>`;
+  }
+  if (s.intern) html += `<p class="intern">${slot}<span>${esc(s.intern)}</span></p>`;
+  detail.innerHTML = html;
+  try { history.replaceState(null, '', '#' + (i + 1)); } catch (e) {}
+}
+
+route.addEventListener('keydown', (e) => {
+  const nu = knoppen.indexOf(document.activeElement);
+  if (nu < 0) return;
+  let nieuw = null;
+  if (e.key === 'ArrowDown' || e.key === 'ArrowRight') nieuw = Math.min(nu + 1, stappen.length - 1);
+  if (e.key === 'ArrowUp' || e.key === 'ArrowLeft') nieuw = Math.max(nu - 1, 0);
+  if (e.key === 'Home') nieuw = 0;
+  if (e.key === 'End') nieuw = stappen.length - 1;
+  if (nieuw !== null) { e.preventDefault(); kies(nieuw, true); }
+});
+
+const start = parseInt(location.hash.slice(1), 10);
+kies(start >= 1 && start <= stappen.length ? start - 1 : 4);
+</script>
+</body>
+</html>
