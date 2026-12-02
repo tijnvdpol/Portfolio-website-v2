@@ -34,5 +34,6 @@ export const stampOverrides: Record<string, DossierStamp> = {
     detail: 'NIEUWE LEVERANCIERS 1 VAN 16',
     tilt: -3,
   },
+  'bicep-curl-teller': { label: 'PRIVACY', value: 'ALLES LOKAAL', detail: 'GEEN BEELD VERSTUURD', tilt: 4 },
   'digitaal-dagboek': { label: 'MIJLPAAL', value: 'EERSTE WEBAPP', detail: 'LIVE', tilt: 3 },
 }
