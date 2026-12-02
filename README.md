@@ -59,6 +59,10 @@ zonder stempels en onderbouwing bij de dossiers.
 ML-model dat banktransacties aan grootboekrekeningen koppelt (met de presentatie in
 `public/presentaties/ml-rekening-koppelen.html`). Pas uitvoeren nadat de site is gedeployd.
 
+`supabase/dossier-bicep-curl-teller-2026-12.sql` voegt het dossier toe over de Bicep Curl Teller,
+een webapp die met de webcam herhalingen telt. De app zelf staat in
+`public/demo/bicep-curl-teller.html`. Pas uitvoeren nadat de site is gedeployd.
+
 Daarnaast eenmalig in het dashboard:
 
 - **Authentication → Sign In / Providers → Email**: zet "Allow new users to sign up" uit
