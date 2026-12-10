@@ -43,6 +43,9 @@ Editor** in het Supabase dashboard, of via de [Supabase CLI](https://supabase.co
 3. `003_storage.sql` — storage bucket `project-media` + policies
 4. `004_dossier.sql` — kolommen `dossier_evidence` en `dossier_stamp` op `projects`
    (onderbouwing en stempel per dossier op de homepage)
+5. `005_alleen_beheerder_schrijft.sql` — alleen accounts in `private.admins` mogen schrijven en
+   concepten lezen (in plaats van elk ingelogd account). Vul vóór het draaien je e-mailadres in;
+   zie de instructies bovenin het bestand.
 
 Optioneel: `supabase/seed.sql` voor drie voorbeeldprojecten.
 
@@ -136,10 +139,31 @@ supabase/
 4. Build command en output directory worden automatisch gedetecteerd (`npm run build` →
    `dist`).
 
+Het officiële adres is **https://tijnvanderpol.vercel.app**. Het oude adres
+(`portfolio-website-v2-wheat-seven.vercel.app`) stuurt via `vercel.json` permanent door.
+
+`vercel.json` zet ook de beveiligingsheaders (Content-Security-Policy, X-Frame-Options, enz.).
+De CSP staat alleen verbindingen toe met de site zelf en met `*.supabase.co`. Voeg je een
+externe dienst toe (bijv. analytics of een embed), zet die host dan ook in de CSP, anders
+blokkeert de browser hem. De statische pagina's in `public/demo/` en `public/presentaties/` hebben
+lichtere headers, omdat ze externe scripts en lettertypen laden.
+
+## Vindbaarheid en delen
+
+- **Link-voorbeeld** (LinkedIn, WhatsApp): de Open Graph-tags staan in `index.html`, met
+  `public/og-image.png` (1200×630) als afbeelding.
+- **Canonical**: `SeoHead` zet per pagina een canonical-link naar het officiële adres
+  (`src/lib/site.ts`).
+- **`public/robots.txt`** sluit `/admin` uit en verwijst naar de sitemap.
+- **`sitemap.xml`** wordt bij elke build gemaakt door `scripts/generate-sitemap.mjs`: vaste
+  pagina's, rapporten en documenten uit `src/data/`, en gepubliceerde projecten uit Supabase.
+
+Lettertypen worden zelf gehost via Fontsource (`src/main.tsx`), niet via Google Fonts.
+
 ## Scripts
 
 | Commando            | Omschrijving                          |
 | -------------------- | -------------------------------------- |
 | `npm run dev`         | Ontwikkelserver starten               |
-| `npm run build`       | Productiebuild (`tsc -b && vite build`) |
+| `npm run build`       | Productiebuild (`tsc -b && vite build`) + `sitemap.xml` |
 | `npm run preview`     | Lokale preview van de productiebuild  |
