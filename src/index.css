@@ -6,7 +6,7 @@
   --font-sans: "Inter", system-ui, "Segoe UI", Roboto, sans-serif;
 
   /* Controledossier (homepage) */
-  --font-head: "Archivo", system-ui, sans-serif;
+  --font-head: "Archivo Variable", "Archivo", system-ui, sans-serif;
   --font-mono: "IBM Plex Mono", ui-monospace, "SFMono-Regular", Menlo, monospace;
   --font-hand: "Caveat", cursive;
   --font-sign: "Mrs Saint Delafield", cursive;
