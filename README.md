@@ -66,6 +66,11 @@ ML-model dat banktransacties aan grootboekrekeningen koppelt (met de presentatie
 een webapp die met de webcam herhalingen telt. De app zelf staat in
 `public/demo/bicep-curl-teller.html`. Pas uitvoeren nadat de site is gedeployd.
 
+`supabase/dossier-v8-roots-blower-2026-12.sql` en `supabase/dossier-spierfunctie-2026-12.sql` voegen
+twee 3D-webapps toe: de V8 met roots-blower (grow & show) en Spierfunctie (een 3D-lichaam om te leren
+wat spieren doen). De apps zelf staan als eigen projecten op Vercel; hier staan alleen de covers. Pas
+uitvoeren nadat de site is gedeployd.
+
 Daarnaast eenmalig in het dashboard:
 
 - **Authentication → Sign In / Providers → Email**: zet "Allow new users to sign up" uit
