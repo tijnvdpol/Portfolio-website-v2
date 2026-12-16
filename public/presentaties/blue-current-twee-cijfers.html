@@ -42,6 +42,7 @@ h1,h2{line-height:1.02;text-wrap:balance;font-variation-settings:"wdth" 70;lette
 
 /* ---------- stappen ---------- */
 .stap{height:100svh;max-height:100svh;scroll-snap-align:start;overflow:hidden;display:flex;flex-direction:column}
+.stap:focus{outline:none}
 .binnen{width:100%;max-width:1180px;margin:0 auto;padding:22px 32px 20px;flex:1;display:flex;flex-direction:column;min-height:0}
 .balk{display:flex;flex-wrap:wrap;align-items:center;gap:6px 18px;font-size:13.5px;color:var(--grijs);font-variation-settings:"wdth" 86}
 .balk strong{color:var(--inkt);font-weight:650}
@@ -124,6 +125,12 @@ kbd{font-family:var(--mono);font-size:12px;border:1px solid var(--lijn);border-b
 .kanttekeningen b{display:block;font-size:18px;font-variation-settings:"wdth" 86;margin-bottom:2px}
 .voet{font-size:13.5px;color:var(--grijs);display:flex;flex-wrap:wrap;gap:6px 18px;align-items:center}
 
+/* ---------- laag scherm (laptop met werkbalken): stappen mogen langer zijn dan het scherm ---------- */
+@media (max-height:700px){
+  html{scroll-snap-type:none}
+  .stap{height:auto;max-height:none;min-height:100svh;overflow:visible}
+}
+
 /* ---------- smal scherm: gewoon scrollen ---------- */
 @media (max-width:820px), (max-height:600px){
   html{scroll-snap-type:none}
@@ -202,7 +209,7 @@ kbd{font-family:var(--mono);font-size:12px;border:1px solid var(--lijn);border-b
           </div>
         </div>
       </div>
-      <div class="uitkomst" aria-live="polite">
+      <div class="uitkomst" aria-live="polite" aria-atomic="true">
         <span class="is" aria-hidden="true">=</span>
         <span id="uitkomst-bedrag">€ 60</span>
         <span id="uitkomst-per">per aanvraag</span>
@@ -283,7 +290,7 @@ const DATA = {
     { stap: 'Klik op advertentie', n: 600, per: 'per klik' },
     { stap: 'Websitebezoek',       n: 540, per: 'per bezoek' },
     { stap: 'Aanvraag',            n: 60,  per: 'per aanvraag' },
-    { stap: 'Gewonnen klant',      n: 3,   per: 'per klant' },
+    { stap: 'Gewonnen klant',      n: 3,   per: 'per gewonnen klant' },
   ],
   campagneKosten: 4500,
   voorlopigOnder: 10,
@@ -354,6 +361,7 @@ toon();
 
 /* ---------- navigatie: pijltjes, spatie, PageUp/PageDown ---------- */
 const stappen = [...document.querySelectorAll('section.stap')];
+stappen.forEach((s) => s.setAttribute('tabindex', '-1'));
 function huidige() {
   let best = 0, afstand = Infinity;
   stappen.forEach((s, i) => { const d = Math.abs(s.getBoundingClientRect().top); if (d < afstand) { afstand = d; best = i; } });
@@ -362,6 +370,8 @@ function huidige() {
 function naar(i) {
   const doel = stappen[Math.max(0, Math.min(stappen.length - 1, i))];
   doel.scrollIntoView({ block: 'start' });
+  // Focus naar de stap zelf, zodat spatie na een klik verder gaat in plaats van de knop opnieuw in te drukken.
+  doel.focus({ preventScroll: true });
 }
 document.querySelectorAll('[data-naar]').forEach((b) => b.addEventListener('click', () => naar(Number(b.dataset.naar) - 1)));
 document.addEventListener('keydown', (e) => {

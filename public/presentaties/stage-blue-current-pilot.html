@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>AI-pilot Blue Current in één beeld</title>
-<meta name="description" content="De AI-pilot bij Blue Current als laadbalk: wat ik in de eerste zes weken deed, wat er ligt, wat ik leerde en wat nog komt. Zonder interne cijfers of namen.">
+<meta name="description" content="De AI-pilot bij Blue Current als laadbalk: wat ik tot en met 16 december deed, wat er ligt, wat ik leerde en wat nog komt. Zonder interne cijfers of namen.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,100..900&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
@@ -160,7 +160,7 @@ kbd{font-family:var(--mono);font-size:11px;border:1px solid var(--lijn);border-b
   <div class="kop">
     <div>
       <h1>AI-pilot Blue Current in één beeld</h1>
-      <p class="lead">Aanvragen uit de Always-on-campagnes: hoe komen ze binnen in HubSpot en hoe worden ze opgevolgd? In zes weken ging ik van inlezen naar een getoetst proces, een live KPI-dashboard en een verklaring voor twee cijfers die elkaar tegenspraken.</p>
+      <p class="lead">Aanvragen uit de Always-on-campagnes: hoe komen ze binnen in HubSpot en hoe worden ze opgevolgd? Tot nu toe ging ik van inlezen naar een getoetst proces, een live KPI-dashboard en een verklaring voor twee cijfers die elkaar tegenspraken.</p>
     </div>
     <div class="legenda" aria-label="Legenda">
       <span><i class="dot eigen"></i>Mijn eigen werk</span>
@@ -277,19 +277,19 @@ const stappen = [
   },
   {
     wanneer: 'Week 4', titel: 'Dashboard naar de wensen van de opdrachtgever', rol: 'samen',
-    deed: 'Een begeleider stuurde per mail welke KPI’s zij willen zien. Daarop bouwden we een eerste werkende versie: per campagnegroep de aanvragen, hoeveel er open, gewonnen en verloren zijn, de kosten, en de kosten per aanvraag en per gewonnen klant. Ook de procesbeschrijving maakten we af.',
+    deed: 'Een begeleider stuurde per mail welke KPI’s zij willen zien. Daarop bouwden we een eerste werkende versie: per campagnegroep de aanvragen, hoeveel er open, gewonnen en verloren zijn, de kosten, en de kosten per aanvraag en per gewonnen klant. Ik bouwde de regel om de herkomst te herstellen bewust in als voorstel met een aan-uitknop, en ik verwerkte de feedback van de accountmanagers in de procesbeschrijving.',
     ligt: ['Een eerste werkende versie (MVP) van het dashboard', 'Tabblad Datakwaliteit: acht indicatoren die per maand laten zien waar gegevens ontbreken', 'Een regel om de herkomst te herstellen, als voorstel met een aan-uitknop', 'Procesbeschrijving versie 3, gevalideerd door de accountmanagers, voor de wiki'],
-    les: ['Een regel waar de opdrachtgever nog over moet beslissen, bouw je als voorstel in, niet als vaststaand feit.'],
+    les: ['Veel hangt af van besluiten van anderen. Wacht daar niet op, maar werk voorstellen uit met opties en een eigen advies.'],
   },
   {
     wanneer: '8 december', titel: 'Evaluatie', rol: 'samen',
     deed: 'We lieten de eerste versie zien aan de begeleiders en een derde betrokkene. De reactie: het werkt, maar het is te technisch en te vol.',
     ligt: ['Besluit: eerst een werkende versie afmaken, daarna stap voor stap verbeteren', 'Besluit: kosten per aanvraag, en voorlopig alleen de eerste aanvraag van een contact', 'Besluit: advertentieplatforms koppelen via de officiële koppelingen'],
-    les: ['Een dashboard is voor de lezer, niet voor de maker. Stuurcijfers bovenaan, de rest een laag dieper.', 'Je krijgt wat je meet.'],
+    les: ['Je krijgt wat je meet. Een kanaal met goedkope aanvragen is niet vanzelf het beste kanaal.'],
   },
   {
     wanneer: 'Week 5', titel: 'Twee cijfers verklaard', rol: 'samen',
-    deed: 'Onze kosten per gewonnen klant lagen vele malen hoger dan het bedrag van het marketingbureau. Het bleek geen fout, maar een andere telling: het bureau deelt alle mediakosten door alle aanvragen, wij de kosten van één campagne door de gewonnen klanten.',
+    deed: 'Onze kosten per gewonnen klant lagen vele malen hoger dan het bedrag van het marketingbureau. Het bleek geen fout, maar een andere telling: het bureau deelt alle mediakosten door alle aanvragen, wij de kosten van één campagne door de gewonnen klanten. Ik legde ook vast wat “eerste aanvraag” precies betekent, en testte dat het dashboard dat kan meten zonder namen op te halen.',
     ligt: ['De stappen van klik tot gewonnen klant onder elkaar: de grootste sprong zit tussen aanvraag en klant', 'Een vaste definitie van “eerste aanvraag”, getest zonder namen op te halen', 'Een open vraag over een contact dat aan heel veel opdrachten hangt'],
     les: ['Twee cijfers die elkaar tegenspreken, kunnen allebei kloppen. Zeg altijd waar een bedrag per is.', 'Een cijfer op een handvol gevallen is geen stuurcijfer.'],
     link: ['Probeer het zelf: twee cijfers, allebei waar', 'blue-current-twee-cijfers.html'],
@@ -310,11 +310,10 @@ const stappen = [
     wanneer: 'Week 5', titel: 'Tips voor werken met Claude', rol: 'samen',
     deed: 'Met een begeleider namen we door hoe je meer uit Claude haalt, met een tipsdocument en een korte presentatie over skills en geplande taken.',
     ligt: ['Tipsdocument dat collega’s los kunnen lezen en doorsturen', 'Korte presentatie over skills en geplande taken'],
-    les: ['Kennis delen is ook een resultaat: de organisatie moet zelf verder kunnen.'],
   },
   {
     wanneer: 'Week 6', titel: 'Waar aanvragen vandaan komen', rol: 'samen',
-    deed: 'Bij een groot deel van de aanvragen is niet te zien uit welke campagne ze komen. Met vier extra regels, allemaal af te lezen in HubSpot, ging dat deel flink omlaag. De rest gaat verloren op de website: bij de cookiebanner en in het formulier.',
+    deed: 'Bij een groot deel van de aanvragen is niet te zien uit welke campagne ze komen. Met vier extra regels, allemaal af te lezen in HubSpot, ging dat deel flink omlaag. De herkomst gaat vaak verloren op de website: HubSpot meet pas na toestemming in de cookiebanner, en het formulier stuurt de campagnegegevens niet mee. Wat daarna overblijft, is achteraf niet meer te achterhalen.',
     ligt: ['Oplossingsvoorstel van 16 december, met per maatregel wie hem kan uitvoeren', 'Een eigen categorie voor aanvragen van bestaande klanten', 'Controle: de conclusie over het goedkoopste kanaal blijft staan'],
     les: ['Data achteraf repareren heeft grenzen. De echte oplossing ligt bij de bron.', 'AI controleren blijft nodig: één methode gaf in ruim de helft van de gevallen een verkeerde uitkomst.'],
   },
@@ -322,7 +321,7 @@ const stappen = [
     wanneer: 'Week 6', titel: 'Nieuw dashboardontwerp', rol: 'samen',
     deed: 'Uit de vakliteratuur over dashboardontwerp kwamen twaalf principes. Daarmee maakten we een nieuw ontwerp in drie lagen: sturen, details en uitleg van de methode. Ik liep het daarna met een frisse blik na en maakte er een verbeterplan voor.',
     ligt: ['Ontwerp met voorbeeldcijfers, in de huisstijl', 'Verbeterplan: drie schermen gebruikten verschillende periodes en telwijzen zonder dat te zeggen', 'Wat pas bij de overstap naar echte data volgt'],
-    les: ['Geef elk cijfer een vergelijking en een korte uitleg waarom het ertoe doet.'],
+    les: ['Een dashboard is voor de lezer, niet voor de maker. Stuurcijfers bovenaan, de rest een laag dieper.'],
     intern: 'Het ontwerp is intern. De lessen staan op de pagina “Twee cijfers, allebei waar”.',
   },
   {
@@ -371,7 +370,7 @@ function kies(i, focus) {
     <h2>${esc(s.titel)}</h2><p class="deed">${esc(s.deed)}</p>`;
   if (s.ligt) {
     html += `<div class="kolommen"><div><h3>Wat er ligt</h3><ul class="ligt">${s.ligt.map((x) => `<li>${esc(x)}</li>`).join('')}</ul></div>
-      <div><h3>Wat ik leerde</h3><div class="les">${s.les.map((x) => `<p>${esc(x)}</p>`).join('')}</div></div></div>`;
+      ${s.les ? `<div><h3>Wat ik leerde</h3><div class="les">${s.les.map((x) => `<p>${esc(x)}</p>`).join('')}</div></div>` : ''}</div>`;
   }
   if (s.keuzes) {
     html += `<div class="keuzes"><h3>Ontwerpkeuzes uit het besluitenlog</h3><dl>${s.keuzes.map(([k, v]) => `<div><dt>${esc(k)}</dt><dd>${esc(v)}</dd></div>`).join('')}</dl></div>`;

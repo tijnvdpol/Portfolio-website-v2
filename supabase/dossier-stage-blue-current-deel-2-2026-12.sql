@@ -2,6 +2,8 @@
 -- deel 2) en voegt twee bijlagen toe: de interactieve pagina "Twee cijfers, allebei waar" en deel 2 als pdf in
 -- de ingebouwde reader. Eenmalig uitvoeren in de Supabase SQL Editor, NA dossier-stage-blue-current-2026-12.sql.
 -- Veilig om twee keer te draaien: de tekst wordt in zijn geheel vervangen en bijlagen worden niet dubbel toegevoegd.
+-- LET OP: dit script overschrijft de volledige dossiertekst (summary en content). Heb je het dossier sinds deel 1
+-- via /admin aangepast, neem die wijzigingen dan eerst over in dit bestand.
 -- De bestanden staan in public/ (presentaties/, bewijs/blue-current/): deploy de site eerst, anders verwijzen de
 -- links nergens naartoe.
 --
@@ -13,7 +15,7 @@ begin;
 
 update public.projects
 set
-  summary = $md$Samen met een medestudent onderzoek ik met AI hoe aanvragen uit de Always-on-campagnes van Blue Current binnenkomen en worden opgevolgd in HubSpot. In zes weken ging ik van inlezen naar een getoetst processchema, een live KPI-dashboard dat ik zelf ontwierp en bouwde, en een verklaring voor twee cijfers die elkaar tegenspraken.$md$,
+  summary = $md$Samen met een medestudent onderzoek ik met AI hoe aanvragen uit de Always-on-campagnes van Blue Current binnenkomen en worden opgevolgd in HubSpot. In de eerste helft van de pilot ging ik van inlezen naar een getoetst processchema, een live KPI-dashboard dat ik zelf ontwierp en bouwde, en een verklaring voor twee cijfers die elkaar tegenspraken.$md$,
   content = $md$## De opdracht
 
 Blue Current levert laadoplossingen voor elektrische auto's. Via online campagnes die het hele jaar door lopen ("Always-on") vragen bedrijven een laadoplossing aan. Die aanvragen komen binnen in HubSpot, het CRM-systeem, en worden daarna opgevolgd door accountmanagers.
@@ -66,7 +68,7 @@ Het dashboard en het rapport "Always-on-pilot" v1 (opgeleverd op 2 december) zij
 - **Twee cijfers die elkaar tegenspraken.** Onze kosten per gewonnen klant lagen vele malen hoger dan het bedrag van het marketingbureau. Het bleek geen fout, maar een andere telling: het bureau deelt alle mediakosten door alle aanvragen, wij de kosten van één campagne door de gewonnen klanten. Ik legde ook vast wat "eerste aanvraag" precies betekent, en testte dat het dashboard dat kan meten zonder namen op te halen. Met voorbeeldcijfers kun je het zelf narekenen in [Twee cijfers, allebei waar](/presentaties/blue-current-twee-cijfers.html).
 - **Huisstijl als design system (eigen werk).** Ik legde de huisstijl vast als design system in Claude: vaste regels voor kleuren, letters, iconen en opmaak die Claude bij elk document, dashboard en elke slide gebruikt. Waar het brandbook niets zegt, maakte ik zelf keuzes, zoals: een status staat altijd ook als woord of icoon in beeld, nooit alleen als kleur.
 - **Tips voor werken met Claude.** Een tipsdocument en een korte presentatie over skills en geplande taken, zo geschreven dat collega's het los kunnen lezen en doorsturen.
-- **Waar aanvragen vandaan komen.** Bij een groot deel van de aanvragen was niet te zien uit welke campagne ze kwamen. Met vier extra regels, allemaal af te lezen in HubSpot, ging dat deel flink omlaag. De rest gaat verloren op de website: HubSpot meet pas na toestemming in de cookiebanner, en het formulier stuurt de campagnegegevens niet mee. Op 16 december ging een oplossingsvoorstel naar de begeleiders, met per maatregel wie hem kan uitvoeren.
+- **Waar aanvragen vandaan komen.** Bij een groot deel van de aanvragen was niet te zien uit welke campagne ze kwamen. Met vier extra regels, allemaal af te lezen in HubSpot, ging dat deel flink omlaag. De herkomst gaat vaak verloren op de website: HubSpot meet pas na toestemming in de cookiebanner, en het formulier stuurt de campagnegegevens niet mee. Een deel van de onbekende aanvragen bleek van bestaande klanten te komen; die krijgen een eigen categorie. Wat daarna overblijft, is achteraf niet meer te achterhalen. Op 16 december ging een oplossingsvoorstel naar de begeleiders, met per maatregel wie hem kan uitvoeren.
 - **Nieuw dashboardontwerp.** Uit de vakliteratuur kwamen twaalf principes, zoals werken in drie lagen (sturen, details, uitleg van de methode) en kleur nooit als enige signaal. Daarmee maakten we een nieuw ontwerp met voorbeeldcijfers. Ik liep het met een frisse blik na en maakte een verbeterplan: drie schermen gebruikten verschillende periodes en telwijzen zonder dat te zeggen.
 
 Het nieuwe ontwerp en het oplossingsvoorstel zijn intern en staan daarom niet op deze site.
@@ -89,13 +91,14 @@ Ook AI-verslagen van overleggen controleren we. De automatische samenvatting van
 - **Toegang en data zijn vaak de bottleneck, niet de AI.** Veel tijd ging naar rechten, koppelingen en afspraken over welke data we mogen gebruiken.
 - **Professioneel samenwerken is een vak.** Een agenda maken, een overleg binnen het uur houden en besluiten vastleggen.
 
-Daarna kwamen er vijf lessen bij:
+Daarna kwamen er zes lessen bij:
 
 - **Een dashboard is voor de lezer, niet voor de maker.** Ik had alles laten zien wat we wisten, in plaats van wat de begeleiders nodig hebben om te sturen.
 - **Twee cijfers die elkaar tegenspreken, kunnen allebei kloppen.** Het hangt af van welke kosten je door welk aantal deelt, net als bij kostprijsberekening in Finance & Control. Sindsdien zeg ik bij een bedrag altijd waar het per is.
 - **Een cijfer op een handvol gevallen is geen stuurcijfer.** Zo'n cijfer toon ik als voorlopig, met het aantal gevallen erbij, en ik rangschik er niet op.
 - **Je krijgt wat je meet.** Naast elk kosten- of volumecijfer hoort een kwaliteitscijfer, zoals hoeveel aanvragen klant worden.
 - **Data achteraf repareren heeft grenzen.** De echte oplossing ligt bij de bron, en die ligt buiten ons team. Daarom staat bij elke maatregel wie hem kan uitvoeren.
+- **AI controleren blijft nodig.** Een methode om de herkomst te bepalen leek logisch, maar gaf bij navragen per geval in ruim de helft van de gevallen een verkeerde uitkomst. Die gebruiken we niet. Ook het automatische verslag van een overleg moesten we corrigeren.
 
 Lastig vond ik dat veel afhangt van anderen: besluiten, toegang tot systemen en een uitzondering op de regels voor koppelingen. Ik heb geleerd daar niet op te wachten, maar voorstellen uit te werken met opties en een eigen advies.
 
