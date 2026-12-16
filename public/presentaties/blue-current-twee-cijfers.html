@@ -2,9 +2,271 @@
 <html lang="nl">
 <head>
 <meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Twee cijfers, allebei waar</title>
+<meta name="description" content="Twee kosten-per-klant-cijfers die ver uit elkaar liggen en toch allebei kloppen. Een les uit mijn AI-pilot bij Blue Current, met voorbeeldcijfers: geen interne data.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,100..900&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
+<style>
+/* Hoort bij het dossier "Stage: AI-pilot bij Blue Current" en volgt de beeldtaal van de laadbalk-pagina.
+   Vier stappen die elk precies één scherm vullen (1280×720), te doorlopen met pijltjes of spatie.
+   Alle bedragen zijn verzonnen voorbeeldcijfers. */
+:root{
+  --inkt:#16181b;
+  --papier:#eef0ec;
+  --kaart:#fbfbf9;
+  --lijn:#cfd3cb;
+  --grijs:#585d63;
+  --stroom:#18a865;
+  --stroom-licht:#5ff0a4;
+  --stroom-tekst:#0d6b3f;
+  --blauw:#1d4ed8;
+  --scherm:#111316;
+  --amber:#9a5b00;
+  --amber-vlak:#fff3dc;
+  --display:"Archivo","Arial Narrow",system-ui,sans-serif;
+  --mono:"JetBrains Mono",ui-monospace,Menlo,monospace;
+  color-scheme:light;
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%;scroll-snap-type:y mandatory;scroll-behavior:smooth}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important;animation:none!important}}
+body{margin:0;background:var(--papier);color:var(--inkt);font-family:var(--display);font-size:16px;line-height:1.5;font-variation-settings:"wdth" 100}
+a{color:var(--blauw);text-underline-offset:3px}
+button{font:inherit;color:inherit}
+:focus-visible{outline:3px solid var(--blauw);outline-offset:3px;border-radius:6px}
+h1,h2,h3,p{margin:0}
+h1,h2{line-height:1.02;text-wrap:balance;font-variation-settings:"wdth" 70;letter-spacing:-.02em;font-weight:860}
+.num{font-family:var(--mono);font-variant-numeric:tabular-nums}
+
+/* ---------- stappen ---------- */
+.stap{height:100svh;max-height:100svh;scroll-snap-align:start;overflow:hidden;display:flex;flex-direction:column}
+.binnen{width:100%;max-width:1180px;margin:0 auto;padding:22px 32px 20px;flex:1;display:flex;flex-direction:column;min-height:0}
+.balk{display:flex;flex-wrap:wrap;align-items:center;gap:6px 18px;font-size:13.5px;color:var(--grijs);font-variation-settings:"wdth" 86}
+.balk strong{color:var(--inkt);font-weight:650}
+.balk .rechts{margin-left:auto;display:flex;gap:14px;align-items:center}
+.voorbeeld{display:inline-flex;align-items:center;gap:6px;border:1.5px dashed #9aa09a;border-radius:999px;padding:2px 10px;font-size:13px;color:var(--grijs)}
+.voortgang{display:flex;gap:4px}
+.voortgang i{width:22px;height:6px;border-radius:2px;background:var(--lijn)}
+.voortgang i.aan{background:var(--stroom)}
+.verder{margin-top:auto;display:flex;align-items:center;gap:14px;padding-top:14px;font-size:14px;color:var(--grijs)}
+.knop-verder{background:var(--inkt);color:var(--papier);border:0;border-radius:10px;padding:10px 16px;font-weight:650;cursor:pointer}
+.knop-verder:hover{background:#2a2e33}
+kbd{font-family:var(--mono);font-size:12px;border:1px solid var(--lijn);border-bottom-width:2px;border-radius:5px;padding:1px 6px;background:var(--kaart);color:var(--inkt)}
+
+/* ---------- stap 1: de haak ---------- */
+#stap-1 h1{font-size:clamp(40px,6vw,80px);margin-top:22px}
+.lead{font-size:18px;line-height:1.45;max-width:620px;margin-top:10px}
+.scherm{margin-top:22px;background:var(--scherm);color:#e9ece8;border-radius:22px;display:grid;grid-template-columns:1fr 1fr;box-shadow:0 18px 36px -22px rgba(0,0,0,.6)}
+.cijfer{padding:24px 30px 26px}
+.cijfer + .cijfer{border-left:1px solid #2b2f34}
+.cijfer .wie{font-size:15px;color:#b9bfb9;font-variation-settings:"wdth" 90}
+.cijfer .bedrag{font-weight:900;font-variation-settings:"wdth" 72;font-variant-numeric:tabular-nums;font-size:clamp(60px,9.5vw,128px);line-height:.95;margin-top:6px;letter-spacing:-.02em}
+.cijfer.ons .bedrag{color:var(--stroom-licht);text-shadow:0 0 22px rgba(95,240,164,.3)}
+.cijfer .per{font-size:17px;margin-top:8px;color:#e9ece8}
+.vraag{font-size:clamp(30px,3.6vw,46px);margin-top:22px;font-weight:860;font-variation-settings:"wdth" 70}
+
+/* ---------- stap 2: de breuk ---------- */
+#stap-2 h2,#stap-3 h2,#stap-4 h2{font-size:clamp(32px,4.2vw,54px);margin-top:18px}
+.uitleg{font-size:16.5px;max-width:700px;margin-top:6px;color:#2a2e33}
+.som{margin-top:36px;display:grid;grid-template-columns:minmax(0,1fr) 360px;gap:0 32px;align-items:start}
+.breuk{display:grid;gap:0;padding-top:40px}
+.rij{display:grid;grid-template-columns:76px minmax(0,1fr);gap:12px;align-items:center;padding:12px 0}
+.rij .wat{font-size:14px;color:var(--grijs);font-variation-settings:"wdth" 86}
+.keuzes{display:flex;flex-wrap:wrap;gap:8px}
+.keuze{background:var(--kaart);border:1.5px solid var(--lijn);border-radius:12px;padding:10px 13px;text-align:left;cursor:pointer;display:grid;gap:1px;min-width:0}
+.keuze .k-naam{font-size:15px;font-weight:600;font-variation-settings:"wdth" 92}
+.keuze .k-num{font-family:var(--mono);font-size:13px;color:var(--grijs)}
+.keuze:hover{border-color:#9aa09a}
+.keuze[aria-pressed="true"]{background:var(--inkt);border-color:var(--inkt);color:var(--papier)}
+.keuze[aria-pressed="true"] .k-num{color:#c6cbc6}
+.streep{height:4px;background:var(--inkt);border-radius:2px;margin-left:88px}
+.uitkomst{min-width:0;min-height:262px;align-content:start;display:grid;gap:6px;justify-items:start}
+.is{font-family:var(--mono);font-size:40px;line-height:1;color:var(--grijs)}
+#uitkomst-bedrag{font-weight:900;font-variation-settings:"wdth" 72;font-variant-numeric:tabular-nums;font-size:clamp(60px,7.4vw,100px);line-height:.95;letter-spacing:-.02em}
+#uitkomst-per{font-size:22px;font-weight:700;font-variation-settings:"wdth" 80;background:#d8f5e6;color:var(--stroom-tekst);border-radius:8px;padding:2px 10px}
+.labels{display:flex;flex-wrap:wrap;gap:8px;min-height:30px;margin-top:4px}
+.label{display:inline-flex;align-items:center;gap:6px;font-size:14px;font-weight:600;border-radius:8px;padding:4px 10px}
+.label.voorlopig{background:#e7e9e4;color:var(--inkt)}
+#uitkomst-waarschuwing{background:var(--amber-vlak);color:var(--amber);border:1.5px solid #e8c27d;max-width:360px;font-weight:600;line-height:1.3}
+#uitkomst-waarschuwing[hidden],.label[hidden]{display:none}
+.snel{display:flex;flex-wrap:wrap;gap:10px;margin-top:36px;align-items:center;font-size:14px;color:var(--grijs)}
+.snel button{background:none;border:1.5px solid var(--inkt);border-radius:999px;padding:6px 14px;cursor:pointer;font-weight:600;font-size:14px}
+.snel button:hover{background:var(--kaart)}
+
+/* ---------- stap 3: de trechter ---------- */
+.trechter{margin-top:22px;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:0;position:relative}
+.fase{padding:0 10px 0 0}
+.fase .blok{height:150px;display:flex;align-items:flex-end}
+.fase .vul{width:100%;background:var(--inkt);border-radius:6px 6px 0 0}
+.fase:last-child .vul{background:var(--stroom)}
+.fase .naam{font-size:16px;font-weight:650;margin-top:10px;font-variation-settings:"wdth" 88}
+.fase .aantal{font-family:var(--mono);font-size:26px;font-weight:700;line-height:1.1}
+.fase .kost{font-size:14px;color:var(--grijs);margin-top:2px}
+.fase .kost b{font-family:var(--mono);color:var(--inkt);font-weight:700}
+.sprongen{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));margin-top:14px}
+.sprong{grid-column:span 1;transform:translateX(-50%);display:flex;flex-direction:column;align-items:center;gap:4px;text-align:center}
+.sprong .x{font-family:var(--mono);font-weight:700;font-size:18px;border:1.5px solid var(--lijn);background:var(--kaart);border-radius:8px;padding:2px 10px}
+.sprong.groot .x{background:var(--inkt);color:var(--papier);border-color:var(--inkt);font-size:22px}
+.sprong .wat{font-size:13.5px;color:var(--grijs);max-width:220px;line-height:1.3}
+.sprong.groot .wat{color:var(--inkt);font-weight:650}
+.lek{margin-top:18px;display:grid;grid-template-columns:1fr 1fr;gap:14px;max-width:880px}
+.lek div{border-left:4px solid #e8c27d;background:var(--kaart);padding:10px 14px;border-radius:0 10px 10px 0;font-size:15px;line-height:1.4}
+.lek b{display:block;font-variation-settings:"wdth" 88}
+
+/* ---------- stap 4: de les ---------- */
+#stap-4 .groot{font-size:clamp(44px,6.6vw,92px);line-height:.98;font-weight:880;font-variation-settings:"wdth" 64;letter-spacing:-.025em;margin-top:22px;max-width:980px;text-wrap:balance}
+.pers{display:flex;flex-wrap:wrap;gap:10px;margin-top:22px}
+.pers span{font-weight:700;font-size:19px;font-variation-settings:"wdth" 82;background:#d8f5e6;color:var(--stroom-tekst);border-radius:8px;padding:4px 12px}
+.kanttekeningen{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin-top:26px;max-width:960px}
+.kanttekeningen div{border-top:3px solid var(--inkt);padding-top:10px;font-size:16px;line-height:1.45}
+.kanttekeningen b{display:block;font-size:18px;font-variation-settings:"wdth" 86;margin-bottom:2px}
+.voet{font-size:13.5px;color:var(--grijs);display:flex;flex-wrap:wrap;gap:6px 18px;align-items:center}
+
+/* ---------- smal scherm: gewoon scrollen ---------- */
+@media (max-width:820px), (max-height:600px){
+  html{scroll-snap-type:none}
+  .stap{height:auto;max-height:none;min-height:0;overflow:visible}
+  .binnen{padding:20px 18px 28px}
+  .balk .rechts{margin-left:0}
+  .scherm{grid-template-columns:1fr}
+  .cijfer + .cijfer{border-left:0;border-top:1px solid #2b2f34}
+  .som{grid-template-columns:1fr;gap:16px}
+  .rij{grid-template-columns:1fr;gap:6px}
+  .streep{margin-left:0}
+  .uitkomst{min-width:0;min-height:0}
+  .breuk{padding-top:0}
+  .trechter,.sprongen{grid-template-columns:repeat(2,minmax(0,1fr));row-gap:18px}
+  .sprongen{grid-template-columns:1fr;row-gap:8px}
+  .sprongen > span:first-child{display:none}
+  .sprong{transform:none;flex-direction:row;text-align:left;gap:10px}
+  .sprong .wat{max-width:none}
+  .fase .blok{height:90px}
+  .lek,.kanttekeningen{grid-template-columns:1fr}
+  .toets{display:none}
+}
+</style>
 </head>
-<body>
+<body tabindex="-1">
+
+<section class="stap" id="stap-1" aria-labelledby="t1">
+  <div class="binnen">
+    <div class="balk">
+      <span><strong>Stage Blue Current</strong>, deel 2</span>
+      <span class="rechts"><span class="voorbeeld">Voorbeeldcijfers</span><span class="voortgang" aria-label="Stap 1 van 4"><i class="aan"></i><i></i><i></i><i></i></span></span>
+    </div>
+    <h1 id="t1">Twee cijfers, allebei waar</h1>
+    <p class="lead">In de evaluatie lagen twee bedragen voor dezelfde vraag naast elkaar: wat kost een nieuwe klant? Het ene was vele malen hoger dan het andere.</p>
+    <div class="scherm">
+      <div class="cijfer">
+        <p class="wie">Rapportage van het marketingbureau</p>
+        <p class="bedrag">€ 60</p>
+        <p class="per">per klant</p>
+      </div>
+      <div class="cijfer ons">
+        <p class="wie">Ons dashboard</p>
+        <p class="bedrag">€ 1.500</p>
+        <p class="per">per klant</p>
+      </div>
+    </div>
+    <p class="vraag">Welke klopt?</p>
+    <div class="verder"><button class="knop-verder" type="button" data-naar="2">Reken het na</button><span class="toets">of druk op <kbd>→</kbd></span></div>
+  </div>
+</section>
+
+<section class="stap" id="stap-2" aria-labelledby="t2">
+  <div class="binnen">
+    <div class="balk">
+      <span><strong>Stage Blue Current</strong>, deel 2</span>
+      <span class="rechts"><span class="voorbeeld">Voorbeeldcijfers</span><span class="voortgang" aria-label="Stap 2 van 4"><i class="aan"></i><i class="aan"></i><i></i><i></i></span></span>
+    </div>
+    <h2 id="t2">Het hangt af van wat je door wat deelt</h2>
+    <p class="uitleg">Kies boven de streep welke kosten je meetelt en eronder waardoor je deelt. Het bedrag rekent mee.</p>
+    <div class="som">
+      <div class="breuk">
+        <div class="rij">
+          <span class="wat">Kosten</span>
+          <div class="keuzes" role="group" aria-label="Kosten boven de streep">
+            <button class="keuze" type="button" data-teller="alle-kosten" aria-pressed="true"><span class="k-naam">Alle mediakosten</span><span class="k-num">€ 12.000 · alle kanalen</span></button>
+            <button class="keuze" type="button" data-teller="campagne-kosten" aria-pressed="false"><span class="k-naam">Campagnekosten</span><span class="k-num">€ 4.500 · één campagne</span></button>
+          </div>
+        </div>
+        <div class="streep" aria-hidden="true"></div>
+        <div class="rij">
+          <span class="wat">Gedeeld door</span>
+          <div class="keuzes" role="group" aria-label="Aantal onder de streep">
+            <button class="keuze" type="button" data-noemer="alle-aanvragen" aria-pressed="true"><span class="k-naam">Alle aanvragen</span><span class="k-num">200 · alle kanalen</span></button>
+            <button class="keuze" type="button" data-noemer="campagne-aanvragen" aria-pressed="false"><span class="k-naam">Campagne-aanvragen</span><span class="k-num">60 · één campagne</span></button>
+            <button class="keuze" type="button" data-noemer="gewonnen" aria-pressed="false"><span class="k-naam">Gewonnen klanten</span><span class="k-num">3 · één campagne</span></button>
+          </div>
+        </div>
+      </div>
+      <div class="uitkomst" aria-live="polite">
+        <span class="is" aria-hidden="true">=</span>
+        <span id="uitkomst-bedrag">€ 60</span>
+        <span id="uitkomst-per">per aanvraag</span>
+        <div class="labels">
+          <span class="label voorlopig" id="uitkomst-voorlopig" hidden>
+            <svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="6.5" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M8 4.5V8l2.4 1.6" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
+            <span id="voorlopig-tekst">Voorlopig · 3 gevallen</span>
+          </span>
+          <span class="label" id="uitkomst-waarschuwing" hidden>
+            <svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true" style="flex:none"><path d="M8 1.8 15 14H1z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/><path d="M8 6v3.6M8 11.6v.2" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+            <span>Scheef: teller en noemer gaan niet over dezelfde groep</span>
+          </span>
+        </div>
+      </div>
+    </div>
+    <div class="snel">
+      <span>Snel naar:</span>
+      <button type="button" data-preset="alle-kosten,alle-aanvragen">Zo rekent het bureau</button>
+      <button type="button" data-preset="campagne-kosten,gewonnen">Zo rekenden wij</button>
+    </div>
+    <div class="verder"><button class="knop-verder" type="button" data-naar="3">Waar zit het verschil?</button><span class="toets">of druk op <kbd>→</kbd></span></div>
+  </div>
+</section>
+
+<section class="stap" id="stap-3" aria-labelledby="t3">
+  <div class="binnen">
+    <div class="balk">
+      <span><strong>Stage Blue Current</strong>, deel 2</span>
+      <span class="rechts"><span class="voorbeeld">Voorbeeldcijfers</span><span class="voortgang" aria-label="Stap 3 van 4"><i class="aan"></i><i class="aan"></i><i class="aan"></i><i></i></span></span>
+    </div>
+    <h2 id="t3">Van klik tot klant: waar het bedrag groeit</h2>
+    <p class="uitleg">Eén campagne van € 4.500, stap voor stap. Per stap zie je wat elke klik, aanvraag of klant kost. De balken staan op logschaal, anders is de laatste onzichtbaar.</p>
+    <div class="trechter" id="trechter"></div>
+    <div class="sprongen" id="sprongen" aria-hidden="false"></div>
+    <div class="lek">
+      <div><b>Cookiebanner</b>HubSpot meet pas als een bezoeker toestemming geeft. Zonder toestemming is niet te zien uit welke campagne iemand komt.</div>
+      <div><b>Formulier</b>Het aanvraagformulier stuurt de campagnegegevens niet mee. Achteraf is dat niet meer te repareren, alleen bij de bron.</div>
+    </div>
+    <div class="verder"><button class="knop-verder" type="button" data-naar="4">Wat ik ervan leerde</button><span class="toets">of druk op <kbd>→</kbd></span></div>
+  </div>
+</section>
+
+<section class="stap" id="stap-4" aria-labelledby="t4">
+  <div class="binnen">
+    <div class="balk">
+      <span><strong>Stage Blue Current</strong>, deel 2</span>
+      <span class="rechts"><span class="voorbeeld">Voorbeeldcijfers</span><span class="voortgang" aria-label="Stap 4 van 4"><i class="aan"></i><i class="aan"></i><i class="aan"></i><i class="aan"></i></span></span>
+    </div>
+    <h2 id="t4" class="groot">Zeg altijd waar een bedrag per is.</h2>
+    <div class="pers" aria-label="Zo noem ik een bedrag sindsdien">
+      <span>per aanvraag</span><span>per gekwalificeerde aanvraag</span><span>per gewonnen klant</span>
+    </div>
+    <div class="kanttekeningen">
+      <div><b>Weinig gevallen is voorlopig</b>Bij drie gewonnen klanten verandert één klant meer of minder het bedrag flink. Zo'n cijfer toon ik als voorlopig, met het aantal gevallen erbij, en ik rangschik er niet op.</div>
+      <div><b>Je krijgt wat je meet</b>Een kanaal met goedkope aanvragen is niet vanzelf het beste kanaal. Naast elk kostencijfer hoort een kwaliteitscijfer, zoals hoeveel aanvragen klant worden.</div>
+    </div>
+    <div class="verder voet">
+      <span>Voorbeeldcijfers, geen interne data van Blue Current. Hetzelfde vraagstuk als kostprijsberekening in Finance &amp; Control.</span>
+      <a href="/projecten/stage-blue-current">Terug naar het dossier</a>
+      <button class="knop-verder" type="button" data-naar="1">Opnieuw</button>
+    </div>
+  </div>
+</section>
+
 <script>
 /* Rekenkern. Alle getallen zijn verzonnen voorbeeldcijfers: geen interne data van Blue Current. */
 const DATA = {
@@ -18,10 +280,10 @@ const DATA = {
     'gewonnen':           { n: 3,   groep: 'campagne', per: 'per gewonnen klant' },
   },
   trechter: [
-    { stap: 'Klik op advertentie', n: 600 },
-    { stap: 'Websitebezoek',       n: 540 },
-    { stap: 'Aanvraag',            n: 60 },
-    { stap: 'Gewonnen klant',      n: 3 },
+    { stap: 'Klik op advertentie', n: 600, per: 'per klik' },
+    { stap: 'Websitebezoek',       n: 540, per: 'per bezoek' },
+    { stap: 'Aanvraag',            n: 60,  per: 'per aanvraag' },
+    { stap: 'Gewonnen klant',      n: 3,   per: 'per klant' },
   ],
   campagneKosten: 4500,
   voorlopigOnder: 10,
@@ -46,6 +308,68 @@ function formatEuro(x) {
 }
 
 window.TweeCijfers = { DATA, bereken, formatEuro };
+
+/* ---------- stap 2: de breuk ---------- */
+const stand = { teller: 'alle-kosten', noemer: 'alle-aanvragen' };
+const $ = (s) => document.querySelector(s);
+
+function toon() {
+  const r = bereken(stand.teller, stand.noemer);
+  $('#uitkomst-bedrag').textContent = formatEuro(r.bedrag);
+  $('#uitkomst-per').textContent = r.per;
+  $('#uitkomst-voorlopig').hidden = !r.voorlopig;
+  $('#voorlopig-tekst').textContent = `Voorlopig · ${r.n} gevallen`;
+  $('#uitkomst-waarschuwing').hidden = !r.scheef;
+  document.querySelectorAll('[data-teller]').forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.teller === stand.teller)));
+  document.querySelectorAll('[data-noemer]').forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.noemer === stand.noemer)));
+}
+document.querySelectorAll('[data-teller]').forEach((b) => b.addEventListener('click', () => { stand.teller = b.dataset.teller; toon(); }));
+document.querySelectorAll('[data-noemer]').forEach((b) => b.addEventListener('click', () => { stand.noemer = b.dataset.noemer; toon(); }));
+document.querySelectorAll('[data-preset]').forEach((b) => b.addEventListener('click', () => {
+  [stand.teller, stand.noemer] = b.dataset.preset.split(','); toon();
+}));
+toon();
+
+/* ---------- stap 3: de trechter ---------- */
+(function trechter() {
+  const max = Math.log10(DATA.trechter[0].n);
+  $('#trechter').innerHTML = DATA.trechter.map((f) => {
+    // log-schaal: 600 en 3 passen allebei zichtbaar in beeld
+    const h = Math.max(6, Math.round((Math.log10(f.n) / max) * 100));
+    return `<div class="fase">
+      <div class="blok"><div class="vul" style="height:${h}%"></div></div>
+      <p class="naam">${f.stap}</p>
+      <p class="aantal">${f.n}</p>
+      <p class="kost"><b>${formatEuro(Math.round((DATA.campagneKosten / f.n) * 100) / 100)}</b> ${f.per}</p>
+    </div>`;
+  }).join('');
+  const factoren = DATA.trechter.slice(1).map((f, i) => DATA.trechter[i].n / f.n);
+  const grootste = Math.max(...factoren);
+  const fmt = (x) => '×' + (Number.isInteger(x) ? x : x.toFixed(1).replace('.', ','));
+  const uitleg = ['bijna iedereen klikt door', 'weinig bezoekers vragen aan', 'Grootste sprong: weinig aanvragen worden klant'];
+  $('#sprongen').innerHTML = '<span></span>' + factoren.map((x, i) =>
+    `<div class="sprong${x === grootste ? ' groot' : ''}"><span class="x">${fmt(x)}</span><span class="wat">${uitleg[i]}</span></div>`
+  ).join('');
+})();
+
+/* ---------- navigatie: pijltjes, spatie, PageUp/PageDown ---------- */
+const stappen = [...document.querySelectorAll('section.stap')];
+function huidige() {
+  let best = 0, afstand = Infinity;
+  stappen.forEach((s, i) => { const d = Math.abs(s.getBoundingClientRect().top); if (d < afstand) { afstand = d; best = i; } });
+  return best;
+}
+function naar(i) {
+  const doel = stappen[Math.max(0, Math.min(stappen.length - 1, i))];
+  doel.scrollIntoView({ block: 'start' });
+}
+document.querySelectorAll('[data-naar]').forEach((b) => b.addEventListener('click', () => naar(Number(b.dataset.naar) - 1)));
+document.addEventListener('keydown', (e) => {
+  if (e.altKey || e.ctrlKey || e.metaKey) return;
+  const opKnop = e.target.closest && e.target.closest('button, a, input');
+  if (e.key === 'ArrowRight' || e.key === 'PageDown' || (e.key === ' ' && !opKnop)) { e.preventDefault(); naar(huidige() + 1); }
+  else if (e.key === 'ArrowLeft' || e.key === 'PageUp') { e.preventDefault(); naar(huidige() - 1); }
+});
 </script>
 </body>
 </html>
