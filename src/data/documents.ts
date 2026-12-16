@@ -30,6 +30,15 @@ export const documents: SiteDocument[] = [
     file: '/bewijs/blue-current/stage-blue-current-tussentijds-verhaal.pdf',
     downloadName: 'Stage Blue Current - tussentijds verhaal.pdf',
   },
+  {
+    slug: 'stage-blue-current-tussentijds-deel-2',
+    projectSlug: 'stage-blue-current',
+    title: 'Mijn stage bij Blue Current: tussentijds verhaal (deel 2)',
+    subtitle:
+      'Week 4 t/m 6 van de AI-pilot: de evaluatie, twee cijfers die elkaar tegenspraken, de herkomst van aanvragen en een nieuw dashboardontwerp. Namen en interne cijfers zijn bewust weggelaten.',
+    file: '/bewijs/blue-current/stage-blue-current-tussentijds-verhaal-deel-2.pdf',
+    downloadName: 'Stage Blue Current - tussentijds verhaal deel 2.pdf',
+  },
 ]
 
 export function findDocument(slug: string | undefined): SiteDocument | undefined {
