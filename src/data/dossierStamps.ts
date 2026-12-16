@@ -35,5 +35,7 @@ export const stampOverrides: Record<string, DossierStamp> = {
     tilt: -3,
   },
   'bicep-curl-teller': { label: 'PRIVACY', value: 'ALLES LOKAAL', detail: 'GEEN BEELD VERSTUURD', tilt: 4 },
+  'v8-roots-blower': { label: 'GROW & SHOW', value: 'V8 IN 3D', detail: 'ÉÉN HTML-BESTAND', tilt: -3 },
+  spierfunctie: { label: 'INHOUDSCONTROLE', value: '28 BEVINDINGEN', detail: '5 VAN 20 GECONTROLEERD', tilt: 3 },
   'digitaal-dagboek': { label: 'MIJLPAAL', value: 'EERSTE WEBAPP', detail: 'LIVE', tilt: 3 },
 }
