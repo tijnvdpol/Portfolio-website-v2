@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>AI-pilot Blue Current in één beeld</title>
-<meta name="description" content="De AI-pilot bij Blue Current als laadbalk: wat ik in de eerste drie weken deed, wat er ligt, wat ik leerde en wat nog komt. Zonder interne cijfers of namen.">
+<meta name="description" content="De AI-pilot bij Blue Current als laadbalk: wat ik tot en met 16 december deed, wat er ligt, wat ik leerde en wat nog komt. Zonder interne cijfers of namen.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,100..900&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
@@ -79,7 +79,7 @@ h1{font-size:clamp(36px,4.8vw,62px);font-weight:860;font-variation-settings:"wdt
 /* ---------- route + detail ---------- */
 .werk{display:grid;grid-template-columns:330px minmax(0,1fr);gap:24px;margin-top:16px;align-items:start}
 .route{list-style:none;margin:0;padding:0;position:relative}
-.route::before{content:"";position:absolute;left:15px;top:18px;bottom:18px;width:3px;background:linear-gradient(var(--stroom) 0 62%,#b9beb7 62% 100%);border-radius:3px}
+.route::before{content:"";position:absolute;left:15px;top:18px;bottom:18px;width:3px;background:linear-gradient(var(--stroom) 0 var(--klaar,62%),#b9beb7 var(--klaar,62%) 100%);border-radius:3px}
 .route li{position:relative}
 .stap{width:100%;display:grid;grid-template-columns:34px minmax(0,1fr);gap:10px;align-items:center;text-align:left;background:transparent;border:0;padding:2px 8px 2px 0;border-radius:10px;cursor:pointer}
 .stap:hover .titel{text-decoration:underline;text-underline-offset:3px}
@@ -119,6 +119,7 @@ kbd{font-family:var(--mono);font-size:11px;border:1px solid var(--lijn);border-b
 .keuzes dd{margin:2px 0 0;font-size:14.5px;color:var(--grijs);line-height:1.4}
 .intern{margin-top:14px;display:flex;gap:10px;align-items:flex-start;font-size:14px;line-height:1.45;background:#f1f3ef;border:1px dashed #a9afa8;border-radius:10px;padding:10px 12px}
 .intern svg{flex:none;margin-top:2px}
+.verder-link{margin-top:14px;font-weight:650;font-size:15px}
 
 /* ---------- voet ---------- */
 .voet{display:grid;grid-template-columns:repeat(3,minmax(0,1fr)) 1.3fr;gap:14px;margin-top:20px;border-top:1.5px solid var(--inkt);padding-top:16px}
@@ -153,13 +154,13 @@ kbd{font-family:var(--mono);font-size:11px;border:1px solid var(--lijn);border-b
   <div class="meta">
     <span><strong>Stage</strong> voor de minor Futureproof met AI</span>
     <span>Tijn van der Pol, Finance &amp; Control</span>
-    <span>Stand 2 december 2026</span>
+    <span>Stand 16 december 2026</span>
   </div>
 
   <div class="kop">
     <div>
       <h1>AI-pilot Blue Current in één beeld</h1>
-      <p class="lead">Aanvragen uit de Always-on-campagnes: hoe komen ze binnen in HubSpot en hoe worden ze opgevolgd? In drie weken ging ik van inlezen naar een getoetst proces en een live KPI-dashboard.</p>
+      <p class="lead">Aanvragen uit de Always-on-campagnes: hoe komen ze binnen in HubSpot en hoe worden ze opgevolgd? Tot nu toe ging ik van inlezen naar een getoetst proces, een live KPI-dashboard en een verklaring voor twee cijfers die elkaar tegenspraken.</p>
     </div>
     <div class="legenda" aria-label="Legenda">
       <span><i class="dot eigen"></i>Mijn eigen werk</span>
@@ -171,11 +172,11 @@ kbd{font-family:var(--mono);font-size:11px;border:1px solid var(--lijn);border-b
   <section class="scherm" aria-label="Laadstand van de pilot">
     <div class="stand">
       <span class="mono">Laadstand pilot</span>
-      <span class="pct">25%</span>
-      <small>3 van de 12 weken</small>
+      <span class="pct">42%</span>
+      <small>5 van de 12 weken</small>
     </div>
     <div class="accu-rij">
-      <div class="accu" role="img" aria-label="Twaalf weken in zes sprints van twee weken. Week 1 tot en met 3 zijn klaar, week 4 loopt.">
+      <div class="accu" role="img" aria-label="Twaalf weken in zes sprints van twee weken. Week 1 tot en met 5 zijn klaar, week 6 loopt.">
         <div class="cellen" id="cellen"></div>
         <div class="pool"></div>
       </div>
@@ -185,8 +186,10 @@ kbd{font-family:var(--mono);font-size:11px;border:1px solid var(--lijn);border-b
     </div>
     <div class="mijlpalen">
       <span><b>11 nov</b> start</span>
-      <span class="nu"><b class="nu">2 dec</b> rapport v1 opgeleverd</span>
-      <span><b>8 dec</b> evaluatie met begeleiders</span>
+      <span><b>2 dec</b> rapport v1</span>
+      <span><b>8 dec</b> evaluatie</span>
+      <span class="nu"><b class="nu">16 dec</b> voorstel herkomst aanvragen</span>
+      <span><b>22 dec</b> keuzes opdrachtgever</span>
       <span><b>Januari</b> praktijktest en overdracht</span>
       <span class="principe">Eerst begrijpen, dan verbeteren, dan automatiseren</span>
     </div>
@@ -206,12 +209,12 @@ kbd{font-family:var(--mono);font-size:11px;border:1px solid var(--lijn);border-b
     <p class="regel"><b>Werkregel 3</b>Elke bevinding krijgt een label: feit, hypothese, open vraag of besluit.</p>
     <p class="regel weg"><b>Bewust niet op deze pagina</b>Het live dashboard, het rapport, interne cijfers en namen van collega's, klanten en externe partijen.</p>
   </footer>
-  <p class="bron">Bron: mijn tussentijdse verhaal van 2 december 2026. <a href="/documenten/stage-blue-current-tussentijds">Lees het hele verhaal</a> · <a href="/projecten/stage-blue-current">Naar het dossier</a></p>
+  <p class="bron">Bron: mijn tussentijdse verhalen van 2 en 16 december 2026. <a href="/documenten/stage-blue-current-tussentijds">Deel 1 lezen</a> · <a href="/documenten/stage-blue-current-tussentijds-deel-2">Deel 2 lezen</a> · <a href="/projecten/stage-blue-current">Naar het dossier</a></p>
 </main>
 
 <script>
-// Weken: 1–3 klaar, week 4 loopt (2 t/m 8 december).
-const KLAAR = 3, BEZIG = 4;
+// Weken: 1–5 klaar, week 6 loopt (16 t/m 22 december).
+const KLAAR = 5, BEZIG = 6;
 const cellen = document.getElementById('cellen');
 for (let s = 0; s < 6; s++) {
   const sprint = document.createElement('div');
@@ -273,12 +276,57 @@ const stappen = [
     intern: 'Het rapport is intern en staat niet op deze site.',
   },
   {
-    wanneer: '8 december', titel: 'Evaluatie', rol: 'gepland',
-    deed: 'Met de begeleiders het rapport en het dashboard evalueren en de vervolgrichting kiezen.',
+    wanneer: 'Week 4', titel: 'Dashboard naar de wensen van de opdrachtgever', rol: 'samen',
+    deed: 'Een begeleider stuurde per mail welke KPI’s zij willen zien. Daarop bouwden we een eerste werkende versie: per campagnegroep de aanvragen, hoeveel er open, gewonnen en verloren zijn, de kosten, en de kosten per aanvraag en per gewonnen klant. Ik bouwde de regel om de herkomst te herstellen bewust in als voorstel met een aan-uitknop, en ik verwerkte de feedback van de accountmanagers in de procesbeschrijving.',
+    ligt: ['Een eerste werkende versie (MVP) van het dashboard', 'Tabblad Datakwaliteit: acht indicatoren die per maand laten zien waar gegevens ontbreken', 'Een regel om de herkomst te herstellen, als voorstel met een aan-uitknop', 'Procesbeschrijving versie 3, gevalideerd door de accountmanagers, voor de wiki'],
+    les: ['Veel hangt af van besluiten van anderen. Wacht daar niet op, maar werk voorstellen uit met opties en een eigen advies.'],
   },
   {
-    wanneer: 'Daarna', titel: 'Automatiseringsvoorstellen', rol: 'gepland',
-    deed: 'Per voorstel laten zien wat het een collega oplevert en wat er aan datakwaliteit nodig is. De kostenanalyse en het koppelen van de advertentieplatforms aan Claude lopen door.',
+    wanneer: '8 december', titel: 'Evaluatie', rol: 'samen',
+    deed: 'We lieten de eerste versie zien aan de begeleiders en een derde betrokkene. De reactie: het werkt, maar het is te technisch en te vol.',
+    ligt: ['Besluit: eerst een werkende versie afmaken, daarna stap voor stap verbeteren', 'Besluit: kosten per aanvraag, en voorlopig alleen de eerste aanvraag van een contact', 'Besluit: advertentieplatforms koppelen via de officiële koppelingen'],
+    les: ['Je krijgt wat je meet. Een kanaal met goedkope aanvragen is niet vanzelf het beste kanaal.'],
+  },
+  {
+    wanneer: 'Week 5', titel: 'Twee cijfers verklaard', rol: 'samen',
+    deed: 'Onze kosten per gewonnen klant lagen vele malen hoger dan het bedrag van het marketingbureau. Het bleek geen fout, maar een andere telling: het bureau deelt alle mediakosten door alle aanvragen, wij de kosten van één campagne door de gewonnen klanten. Ik legde ook vast wat “eerste aanvraag” precies betekent, en testte dat het dashboard dat kan meten zonder namen op te halen.',
+    ligt: ['De stappen van klik tot gewonnen klant onder elkaar: de grootste sprong zit tussen aanvraag en klant', 'Een vaste definitie van “eerste aanvraag”, getest zonder namen op te halen', 'Een open vraag over een contact dat aan heel veel opdrachten hangt'],
+    les: ['Twee cijfers die elkaar tegenspreken, kunnen allebei kloppen. Zeg altijd waar een bedrag per is.', 'Een cijfer op een handvol gevallen is geen stuurcijfer.'],
+    link: ['Probeer het zelf: twee cijfers, allebei waar', 'blue-current-twee-cijfers.html'],
+  },
+  {
+    wanneer: 'Week 5', titel: 'Huisstijl als design system', rol: 'eigen',
+    deed: 'Een begeleider vroeg dat alles wat we maken de huisstijl volgt. Ik heb die vastgelegd als design system in Claude: vaste regels voor kleuren, letters, iconen en opmaak, op basis van het brandbook.',
+    ligt: ['Regels die Claude bij elk document, dashboard en elke slide gebruikt', 'Eigen keuzes waar het brandbook niets over zegt, met reden vastgelegd'],
+    les: ['Een status staat altijd ook als woord of icoon in beeld, nooit alleen als kleur.'],
+    keuzes: [
+      ['Geen rood voor problemen', 'Het brandbook heeft geen rood; groen, geel en oranje met een woord of icoon.'],
+      ['Open-source iconen', 'Het brandbook geeft regels, maar levert geen iconen.'],
+      ['Datum, versie en status bovenaan', 'Elk document laat zien hoe actueel het is.'],
+      ['Bronregel onder elke grafiek', 'Met peildatum, zodat je weet waar een cijfer vandaan komt.'],
+    ],
+  },
+  {
+    wanneer: 'Week 5', titel: 'Tips voor werken met Claude', rol: 'samen',
+    deed: 'Met een begeleider namen we door hoe je meer uit Claude haalt, met een tipsdocument en een korte presentatie over skills en geplande taken.',
+    ligt: ['Tipsdocument dat collega’s los kunnen lezen en doorsturen', 'Korte presentatie over skills en geplande taken'],
+  },
+  {
+    wanneer: 'Week 6', titel: 'Waar aanvragen vandaan komen', rol: 'samen',
+    deed: 'Bij een groot deel van de aanvragen is niet te zien uit welke campagne ze komen. Met vier extra regels, allemaal af te lezen in HubSpot, ging dat deel flink omlaag. De herkomst gaat vaak verloren op de website: HubSpot meet pas na toestemming in de cookiebanner, en het formulier stuurt de campagnegegevens niet mee. Wat daarna overblijft, is achteraf niet meer te achterhalen.',
+    ligt: ['Oplossingsvoorstel van 16 december, met per maatregel wie hem kan uitvoeren', 'Een eigen categorie voor aanvragen van bestaande klanten', 'Controle: de conclusie over het goedkoopste kanaal blijft staan'],
+    les: ['Data achteraf repareren heeft grenzen. De echte oplossing ligt bij de bron.', 'AI controleren blijft nodig: één methode gaf in ruim de helft van de gevallen een verkeerde uitkomst.'],
+  },
+  {
+    wanneer: 'Week 6', titel: 'Nieuw dashboardontwerp', rol: 'samen',
+    deed: 'Uit de vakliteratuur over dashboardontwerp kwamen twaalf principes. Daarmee maakten we een nieuw ontwerp in drie lagen: sturen, details en uitleg van de methode. Ik liep het daarna met een frisse blik na en maakte er een verbeterplan voor.',
+    ligt: ['Ontwerp met voorbeeldcijfers, in de huisstijl', 'Verbeterplan: drie schermen gebruikten verschillende periodes en telwijzen zonder dat te zeggen', 'Wat pas bij de overstap naar echte data volgt'],
+    les: ['Een dashboard is voor de lezer, niet voor de maker. Stuurcijfers bovenaan, de rest een laag dieper.'],
+    intern: 'Het ontwerp is intern. De lessen staan op de pagina “Twee cijfers, allebei waar”.',
+  },
+  {
+    wanneer: 'Daarna', titel: 'Keuzes en het live dashboard', rol: 'gepland',
+    deed: 'Op 22 december drie keuzes voor de opdrachtgever: komt de herkomstregel in het dashboard, welke normen gelden voor de datakwaliteit, en telt een gewonnen tweede aanvraag mee. Daarna bouwen we het nieuwe dashboard op echte HubSpot-data.',
   },
   {
     wanneer: 'Januari', titel: 'Praktijktest en overdracht', rol: 'gepland',
@@ -322,11 +370,12 @@ function kies(i, focus) {
     <h2>${esc(s.titel)}</h2><p class="deed">${esc(s.deed)}</p>`;
   if (s.ligt) {
     html += `<div class="kolommen"><div><h3>Wat er ligt</h3><ul class="ligt">${s.ligt.map((x) => `<li>${esc(x)}</li>`).join('')}</ul></div>
-      <div><h3>Wat ik leerde</h3><div class="les">${s.les.map((x) => `<p>${esc(x)}</p>`).join('')}</div></div></div>`;
+      ${s.les ? `<div><h3>Wat ik leerde</h3><div class="les">${s.les.map((x) => `<p>${esc(x)}</p>`).join('')}</div></div>` : ''}</div>`;
   }
   if (s.keuzes) {
     html += `<div class="keuzes"><h3>Ontwerpkeuzes uit het besluitenlog</h3><dl>${s.keuzes.map(([k, v]) => `<div><dt>${esc(k)}</dt><dd>${esc(v)}</dd></div>`).join('')}</dl></div>`;
   }
+  if (s.link) html += `<p class="verder-link"><a href="${esc(s.link[1])}">${esc(s.link[0])}</a></p>`;
   if (s.intern) html += `<p class="intern">${slot}<span>${esc(s.intern)}</span></p>`;
   detail.innerHTML = html;
   try { history.replaceState(null, '', '#' + (i + 1)); } catch (e) {}
@@ -344,7 +393,10 @@ route.addEventListener('keydown', (e) => {
 });
 
 const start = parseInt(location.hash.slice(1), 10);
-kies(start >= 1 && start <= stappen.length ? start - 1 : 4);
+// De groene lijn loopt tot de laatste afgeronde stap.
+const laatsteKlaar = stappen.findLastIndex((s) => s.rol !== 'gepland');
+route.style.setProperty('--klaar', Math.round(((laatsteKlaar + 0.5) / stappen.length) * 100) + '%');
+kies(start >= 1 && start <= stappen.length ? start - 1 : stappen.findIndex((s) => s.titel === 'Twee cijfers verklaard'));
 </script>
 </body>
 </html>
