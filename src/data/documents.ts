@@ -32,7 +32,7 @@ export const documents: SiteDocument[] = [
   },
   {
     slug: 'stage-blue-current-tussentijds-deel-2',
-    projectSlug: 'stage-blue-current',
+    projectSlug: 'stage-blue-current-deel-2',
     title: 'Mijn stage bij Blue Current: tussentijds verhaal (deel 2)',
     subtitle:
       'Week 4 t/m 6 van de AI-pilot: de evaluatie, twee cijfers die elkaar tegenspraken, de herkomst van aanvragen en een nieuw dashboardontwerp. Namen en interne cijfers zijn bewust weggelaten.',

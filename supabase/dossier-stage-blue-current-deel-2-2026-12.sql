@@ -1,11 +1,10 @@
--- Werkt het dossier "Stage: AI-pilot bij Blue Current" bij tot en met 16 december 2026 (tussentijds verhaal
--- deel 2) en voegt twee bijlagen toe: de interactieve pagina "Twee cijfers, allebei waar" en deel 2 als pdf in
--- de ingebouwde reader. Eenmalig uitvoeren in de Supabase SQL Editor, NA dossier-stage-blue-current-2026-12.sql.
--- Veilig om twee keer te draaien: de tekst wordt in zijn geheel vervangen en bijlagen worden niet dubbel toegevoegd.
--- LET OP: dit script overschrijft de volledige dossiertekst (summary en content). Heb je het dossier sinds deel 1
--- via /admin aangepast, neem die wijzigingen dan eerst over in dit bestand.
--- De bestanden staan in public/ (presentaties/, bewijs/blue-current/): deploy de site eerst, anders verwijzen de
--- links nergens naartoe.
+-- Voegt dossier toe op /projecten: deel 2 van de AI-pilot bij Blue Current (week 4 t/m 6, 3 tot en met
+-- 16 december 2026), met de interactieve pagina "Twee cijfers, allebei waar", de bestaande tijdlijn (dezelfde als
+-- bij deel 1) en het tussentijdse verhaal deel 2 als pdf in de ingebouwde reader. Eenmalig uitvoeren in de
+-- Supabase SQL Editor. Veilig om twee keer te draaien. Niet uitgelicht. Het dossier van deel 1
+-- (stage-blue-current) blijft ongewijzigd.
+-- De bestanden staan in public/ (presentaties/, bewijs/blue-current/, covers/): deploy de site eerst, anders
+-- verwijzen de links nergens naartoe.
 --
 -- Bewust niet op de site: het live KPI-dashboard, het nieuwe dashboardontwerp, het oplossingsvoorstel, de
 -- rapporten, interne cijfers en namen van collega's, klanten en externe partijen. De bedragen op de pagina
@@ -13,55 +12,33 @@
 
 begin;
 
-update public.projects
-set
-  summary = $md$Samen met een medestudent onderzoek ik met AI hoe aanvragen uit de Always-on-campagnes van Blue Current binnenkomen en worden opgevolgd in HubSpot. In de eerste helft van de pilot ging ik van inlezen naar een getoetst processchema, een live KPI-dashboard dat ik zelf ontwierp en bouwde, en een verklaring voor twee cijfers die elkaar tegenspraken.$md$,
-  content = $md$## De opdracht
+insert into public.projects
+  (slug, title, summary, content, cover_image_url, tags, category, project_date, featured, published, sort_order)
+select
+  'stage-blue-current-deel-2',
+  'Stage: AI-pilot bij Blue Current, deel 2',
+  $md$Deel 2 van mijn AI-pilot bij Blue Current (week 4 t/m 6). Na de evaluatie zocht ik met mijn medestudent uit waarom twee kosten-per-klant-cijfers elkaar tegenspraken, waar aanvragen vandaan komen en hoe het dashboard begrijpelijker wordt. Met een interactieve pagina om het zelf na te rekenen.$md$,
+  $md$Dit is het vervolg op [deel 1 van mijn stage bij Blue Current](/projecten/stage-blue-current). Daar staan de opdracht, de eerste drie weken en het live KPI-dashboard. Dit dossier gaat over week 4 t/m 6 (3 tot en met 16 december 2026): de evaluatie met de begeleiders, het uitzoekwerk dat daaruit volgde en een nieuw ontwerp voor het dashboard. Op 16 december zat ik in sprint 3 van de 6, ongeveer op de helft van de pilot.
 
-Blue Current levert laadoplossingen voor elektrische auto's. Via online campagnes die het hele jaar door lopen ("Always-on") vragen bedrijven een laadoplossing aan. Die aanvragen komen binnen in HubSpot, het CRM-systeem, en worden daarna opgevolgd door accountmanagers.
-
-De vraag van de organisatie: welke aanvragen komen binnen, hoe verloopt de opvolging, en waar ontbreekt informatie of ontstaat onnodig handwerk? Het uitgangspunt is eerst begrijpen, dan verbeteren, dan automatiseren.
-
-De pilot loopt van november 2026 tot en met januari 2027, in zes sprints van twee weken. Op 16 december zat ik in sprint 3, ongeveer op de helft. Ik werk er 12 tot 20 uur per week aan, met elke dinsdag een overleg met twee begeleiders en elke week een weekupdate.
+Het totaalbeeld van de pilot staat in de [interactieve tijdlijn](/presentaties/stage-blue-current-pilot.html). De kern van deze periode kun je zelf narekenen in [Twee cijfers, allebei waar](/presentaties/blue-current-twee-cijfers.html).
 
 ## Mijn leerverhaal
 
-> Als AI-werkstudent bij Blue Current wil ik met AI onderzoeken hoe aanvragen uit de Always-on-campagnes binnenkomen en worden opgevolgd in HubSpot. Dat wil ik zichtbaar maken in een live KPI-dashboard, zodat marketing en accountmanagement op betrouwbare cijfers kunnen sturen en we kunnen bepalen waar automatisering het meeste oplevert.
+> Als AI-werkstudent bij Blue Current wil ik met AI uitzoeken waar de cijfers in het KPI-dashboard vandaan komen en waarom ze afwijken van andere rapportages, en het dashboard op basis van de evaluatie en de vakliteratuur opnieuw ontwerpen. Zo kunnen de begeleiders sturen op cijfers die begrijpelijk, eerlijk en goed onderbouwd zijn.
 
 **Wat er moet liggen**
 
-1. **Proces en datagaten in kaart.** Een processchema (Mermaid) van aanvraag tot opvolging, getoetst met twee accountmanagers aan twee echte aanvragen. Plus een lijst met datagaten: wat ontbreekt, wat het raakt en wie het kan oplossen.
-2. **Werkend dashboard.** Een live KPI-dashboard in Claude dat alleen leest uit HubSpot, in de huisstijl, met vier KPI's en de bekende datagaten eronder. Ontwerpkeuzes met reden in het besluitenlog.
-3. **Opgeleverd en geëvalueerd.** Rapport "Always-on-pilot" v1 opgeleverd op 2 december en besproken in de evaluatie op 8 december, met een vaste vervolgrichting en een reflectie.
+1. **Tegenstrijdige cijfers verklaard.** Het verschil met het cijfer van het marketingbureau is uitgezocht en uitgelegd, met de stappen van klik tot gewonnen klant en een vaste definitie van "eerste aanvraag".
+2. **Herkomst van aanvragen onderzocht.** Het deel met onbekende herkomst is omlaag gebracht, de oorzaak bij de bron is beschreven en er ligt een oplossingsvoorstel met per maatregel wie hem kan uitvoeren.
+3. **Nieuw dashboardontwerp.** Een ontwerp in drie lagen op basis van principes uit de vakliteratuur, plus een verbeterplan.
 
 **Hoe ik het doe**
 
-1. **AI-uitkomsten getoetst.** Elke bevinding krijgt een label: feit, hypothese, open vraag of besluit. Waar de eerste AI-analyse niet klopte, laat ik zien hoe we dat met echte aanvragen en de accountmanagers hebben rechtgezet.
-2. **Eerlijke stuurinformatie.** Elke KPI heeft een vaste definitie en meetperiode. Cijfers die mooier lijken dan ze zijn, worden gecorrigeerd. De kostenanalyse kijkt ook naar wat een kanaal oplevert aan serieuze verkoopkansen.
-3. **Verantwoord en overdraagbaar.** Geen persoonsgegevens van klanten in AI, Claude heeft alleen leesrechten en het dashboard toont geen losse aanvragen. Dankzij de mappenstructuur en het besluitenlog kan een nieuwe collega het werk volgen.
+1. **AI-uitkomsten nagerekend.** Berekeningen uit Claude reken ik na in Python, en ik laat zien waar AI ernaast zat.
+2. **Eerlijke stuurinformatie.** Bij elk bedrag staat waar het per is, cijfers op weinig gevallen zijn voorlopig, en naast elk kostencijfer staat een kwaliteitscijfer.
+3. **Verantwoord en beslisbaar.** De werkregels voor AI blijven gelden, en open keuzes liggen er als voorstel met opties en een eigen advies.
 
-## Wat ik heb gedaan (week 1 t/m 3)
-
-- **De vraag leren kennen.** Ingelezen in het bedrijf, de campagnes en de route van aanvraag naar verkoop. Samen de scope afgebakend, een onderzoeksplan voor zes sprints geschreven (een hoofdvraag en vijf deelvragen) en een begrippenlijst gemaakt, zodat iedereen hetzelfde bedoelt met lead, deal en conversie.
-- **Een gedeelde werkomgeving met AI.** Ik heb het gezamenlijke Claude-project ingericht: één bronmap als bron van waarheid, vaste mappen van context tot logboek, en een besluitenlog met datum, wie het besloot en de bron.
-- **Het proces getoetst in de praktijk.** Een eerdere AI-analyse van de HubSpot-data hebben we niet zomaar overgenomen. Twee accountmanagers corrigeerden ons beeld aan de hand van twee echte aanvragen: één die normaal verloopt en één die volledig afwijkt. Daaruit kwam een processchema dat als inwerkmateriaal gebruikt gaat worden.
-- **Datagaten en kosten.** Meegewerkt aan de lijst met datagaten en aan de analyse van de kosten per aanvraag per advertentiekanaal, plus een stappenplan om advertentieplatforms met alleen leesrechten aan Claude te koppelen.
-- **Live KPI-dashboard (mijn grootste eigen bijdrage).** Ontworpen en in Claude gebouwd. Het leest live en alleen lezend uit HubSpot en toont vier KPI's voor marketing en accountmanagement, met de bekende datagaten eronder.
-
-## Ontwerpkeuzes in het dashboard
-
-| Keuze | Waarom |
-|---|---|
-| Alleen aantallen, nooit losse aanvragen | Er komen geen klantnamen in beeld |
-| Automatische mails apart bij de opvolgsnelheid | Anders lijkt "eerste contact" sneller dan het is |
-| Vastgelopen aanvragen gesplitst in recent en oude achterstand | Recent vraagt om actie, oud om opruimen |
-| Huisstijl met een kleur per doelgroep, alleen een signaalkleur voor aandacht | Het oog gaat naar wat aandacht nodig heeft |
-
-Het dashboard en het rapport "Always-on-pilot" v1 (opgeleverd op 2 december) zijn intern en staan daarom niet op deze site. Het totaalbeeld van de pilot staat in de [interactieve tijdlijn](/presentaties/stage-blue-current-pilot.html).
-
-## Week 4 t/m 6: van eerste dashboard naar betrouwbare cijfers
-
-> Als AI-werkstudent bij Blue Current wil ik met AI uitzoeken waar de cijfers in het KPI-dashboard vandaan komen en waarom ze afwijken van andere rapportages, en het dashboard op basis van de evaluatie en de vakliteratuur opnieuw ontwerpen. Zo kunnen de begeleiders sturen op cijfers die begrijpelijk, eerlijk en goed onderbouwd zijn.
+## Wat ik heb gedaan (week 4 t/m 6)
 
 - **Dashboard naar de wensen van de opdrachtgever.** Een begeleider stuurde welke KPI's zij willen zien. Daarop bouwden we een eerste werkende versie, met een nieuw tabblad Datakwaliteit: acht indicatoren die per maand laten zien waar gegevens ontbreken. Een regel om de herkomst van aanvragen te herstellen bouwde ik bewust in als voorstel met een aan-uitknop, omdat de opdrachtgever daar nog over beslist. De procesbeschrijving (versie 3) is gevalideerd door de accountmanagers en gaat in de wiki.
 - **De evaluatie op 8 december.** Het werkt, maar het is te technisch en te vol. Besloten: eerst een werkende versie afmaken, kosten per aanvraag rekenen en voorlopig alleen de eerste aanvraag van een contact tellen, en de advertentieplatforms via de officiële koppelingen aansluiten.
@@ -78,22 +55,17 @@ Het nieuwe ontwerp en het oplossingsvoorstel zijn intern en staan daarom niet op
 - Geen persoonsgegevens van klanten in de AI.
 - De AI wijzigt niets in HubSpot: Claude heeft alleen leesrechten.
 - Elke bevinding krijgt een label: feit (gecontroleerd), hypothese, open vraag of besluit.
-- Claude vinkt een taak alleen af als er bewijs is dat hij klaar is.
-- Claude verstuurt nooit zelf een mail: het zet een concept klaar dat wij nakijken.
+- Nieuw: Claude vinkt een taak alleen af als er bewijs is dat hij klaar is.
+- Nieuw: Claude verstuurt nooit zelf een mail, maar zet een concept klaar dat wij nakijken.
 
 Ook AI-verslagen van overleggen controleren we. De automatische samenvatting van de evaluatie noemde de deelnemers alleen "Spreker 1 tot 4" en bevatte transcriptiefouten; die zetten we eerst recht.
 
 ## Wat ik heb geleerd
 
-- **Een AI-uitkomst is een begin, geen conclusie.** Een paar eerste signalen uit de AI-analyse bleken bij controle anders te liggen. Toetsen met echte aanvragen en met de mensen die het werk doen voorkwam verkeerde conclusies.
-- **Een cijfer zegt pas iets als de definitie vaststaat.** Een contact is iets anders dan een aanvraag, en recente aanvragen kunnen nog worden gewonnen.
-- **Goedkoop is niet altijd beter.** Het kanaal met de laagste kosten per aanvraag leverde naar verhouding minder serieuze verkoopkansen op dan een duurder kanaal. Je kijkt niet alleen naar kosten, maar naar wat ze opleveren.
-- **Toegang en data zijn vaak de bottleneck, niet de AI.** Veel tijd ging naar rechten, koppelingen en afspraken over welke data we mogen gebruiken.
-- **Professioneel samenwerken is een vak.** Een agenda maken, een overleg binnen het uur houden en besluiten vastleggen.
+De belangrijkste les: **een dashboard is voor de lezer, niet voor de maker.** De feedback "te technisch en te vol" was terecht. Ik had alles laten zien wat we wisten, in plaats van wat de begeleiders nodig hebben om te sturen.
 
-Daarna kwamen er zes lessen bij:
+Daarnaast:
 
-- **Een dashboard is voor de lezer, niet voor de maker.** Ik had alles laten zien wat we wisten, in plaats van wat de begeleiders nodig hebben om te sturen.
 - **Twee cijfers die elkaar tegenspreken, kunnen allebei kloppen.** Het hangt af van welke kosten je door welk aantal deelt, net als bij kostprijsberekening in Finance & Control. Sindsdien zeg ik bij een bedrag altijd waar het per is.
 - **Een cijfer op een handvol gevallen is geen stuurcijfer.** Zo'n cijfer toon ik als voorlopig, met het aantal gevallen erbij, en ik rangschik er niet op.
 - **Je krijgt wat je meet.** Naast elk kosten- of volumecijfer hoort een kwaliteitscijfer, zoals hoeveel aanvragen klant worden.
@@ -105,15 +77,22 @@ Lastig vond ik dat veel afhangt van anderen: besluiten, toegang tot systemen en 
 ## Vooruitblik
 
 Op 22 december bespreken we het voorstel over de herkomst van aanvragen. Er liggen drie keuzes voor de opdrachtgever: komt de herstelregel in het dashboard, welke normen gelden voor de datakwaliteit, en telt een gewonnen tweede aanvraag van dezelfde klant mee. Daarna bouwen we de live versie van het nieuwe dashboard op echte HubSpot-data. In januari volgen een kleine praktijktest met meting, een eindadvies, een presentatie en een overdracht, zodat de organisatie zelf verder kan.$md$,
-  project_date = '2026-12-16'
-where slug = 'stage-blue-current';
+  '/covers/stage-blue-current.jpg',
+  array['Stage', 'AI', 'Datavisualisatie', 'Data-analyse'],
+  'Stage',
+  '2026-12-16',
+  false,
+  true,
+  230
+where not exists (select 1 from public.projects where slug = 'stage-blue-current-deel-2');
 
 insert into public.project_attachments (project_id, file_name, file_url, file_type)
 select p.id, v.file_name, v.file_url, v.file_type
 from (
   values
-    ('stage-blue-current', 'Interactief: twee cijfers, allebei waar', '/presentaties/blue-current-twee-cijfers.html', 'document'),
-    ('stage-blue-current', 'Tussentijds verhaal deel 2 lezen (pdf, 6 pagina''s)', '/documenten/stage-blue-current-tussentijds-deel-2', 'document')
+    ('stage-blue-current-deel-2', 'Interactief: twee cijfers, allebei waar', '/presentaties/blue-current-twee-cijfers.html', 'document'),
+    ('stage-blue-current-deel-2', 'Interactief: de pilot in één beeld', '/presentaties/stage-blue-current-pilot.html', 'document'),
+    ('stage-blue-current-deel-2', 'Tussentijds verhaal deel 2 lezen (pdf, 6 pagina''s)', '/documenten/stage-blue-current-tussentijds-deel-2', 'document')
 ) as v (slug, file_name, file_url, file_type)
 join public.projects p on p.slug = v.slug
 where not exists (
