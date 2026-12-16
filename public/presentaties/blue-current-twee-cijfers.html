@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+<meta charset="utf-8">
+<title>Twee cijfers, allebei waar</title>
+</head>
+<body>
+<script>
+/* Rekenkern. Alle getallen zijn verzonnen voorbeeldcijfers: geen interne data van Blue Current. */
+const DATA = {
+  teller: {
+    'alle-kosten':     { bedrag: 12000, groep: 'alle' },     // alle mediakosten, alle kanalen
+    'campagne-kosten': { bedrag: 4500,  groep: 'campagne' }, // kosten van één campagne
+  },
+  noemer: {
+    'alle-aanvragen':     { n: 200, groep: 'alle',     per: 'per aanvraag' },
+    'campagne-aanvragen': { n: 60,  groep: 'campagne', per: 'per aanvraag' },
+    'gewonnen':           { n: 3,   groep: 'campagne', per: 'per gewonnen klant' },
+  },
+  trechter: [
+    { stap: 'Klik op advertentie', n: 600 },
+    { stap: 'Websitebezoek',       n: 540 },
+    { stap: 'Aanvraag',            n: 60 },
+    { stap: 'Gewonnen klant',      n: 3 },
+  ],
+  campagneKosten: 4500,
+  voorlopigOnder: 10,
+};
+
+function bereken(teller, noemer) {
+  const t = DATA.teller[teller], d = DATA.noemer[noemer];
+  return {
+    bedrag: t.bedrag / d.n,
+    per: d.per,
+    scheef: t.groep !== d.groep,
+    voorlopig: d.n < DATA.voorlopigOnder,
+    n: d.n,
+  };
+}
+
+function formatEuro(x) {
+  const heel = Number.isInteger(x);
+  const [int, dec] = x.toFixed(heel ? 0 : 2).split('.');
+  const met = int.replace(/\B(?=(\d{3})+(?!\d))/g, '.');
+  return '€ ' + met + (heel ? '' : ',' + dec);
+}
+
+window.TweeCijfers = { DATA, bereken, formatEuro };
+</script>
+</body>
+</html>
